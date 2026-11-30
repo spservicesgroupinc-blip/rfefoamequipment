@@ -1,0 +1,102 @@
+.compare-section {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.compare-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+.compare-tile-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.compare-tile-images figure {
+  display: grid;
+  grid-template-rows: 8.5rem auto;
+  margin: 0;
+  border-radius: 0.35rem;
+  background: #f7f4ef;
+  overflow: hidden;
+}
+
+.compare-tile-images img {
+  width: 100%;
+  height: 8.5rem;
+  object-fit: contain;
+  padding: 0.4rem;
+}
+
+.compare-tile-images figcaption {
+  padding: 0.3rem 0.5rem;
+  color: #f8f3ec;
+  background: #161311;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.compare-tile-category {
+  margin: 0.9rem 0 0.25rem;
+  color: var(--brand-red);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.compare-tile h3 {
+  margin: 0;
+  font: 700 1.25rem / 1.15 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.compare-tile-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+}
+
+.compare-tile-prices strong {
+  font: 800 1.5rem / 1 var(--font-display);
+}
+
+.compare-tile-prices s {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.compare-tile-save {
+  margin: 0.3rem 0 0.9rem;
+  color: #8d1218;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.compare-tile .button {
+  margin-top: auto;
+  align-self: flex-start;
+}

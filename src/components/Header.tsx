@@ -6,6 +6,7 @@ import { BrandLogo } from './BrandLogo';
 
 const navigation = [
   { href: '#equipment', label: 'Equipment' },
+  { href: '#compare', label: 'Compare' },
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
   { href: '#service', label: 'Service & repair' },
