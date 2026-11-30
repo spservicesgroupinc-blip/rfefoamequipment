@@ -2,14 +2,16 @@ import { EQUIPMENT_CATALOG, EquipmentCategory, EquipmentItem } from '../data/equ
 
 export interface QuoteFormInput {
   name: string;
-  contact: string;
+  email: string;
+  phone: string;
   equipment: string;
   notes: string;
 }
 
 export interface QuoteFormErrors {
   name?: string;
-  contact?: string;
+  email?: string;
+  phone?: string;
   equipment?: string;
 }
 
@@ -33,7 +35,9 @@ export interface ServiceFormErrors {
 }
 
 export function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+  const trimmed = value.trim();
+  if (!trimmed || /[\r\n,;]/.test(trimmed)) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
 }
 
 export function isValidPhone(value: string): boolean {
@@ -44,16 +48,19 @@ export function isValidPhone(value: string): boolean {
 export function validateQuoteForm(input: QuoteFormInput): QuoteFormErrors {
   const errors: QuoteFormErrors = {};
   const trimmedName = input.name.trim();
-  const trimmedContact = input.contact.trim();
+  const trimmedEmail = input.email.trim();
+  const trimmedPhone = input.phone.trim();
 
   if (trimmedName.length < 2) {
     errors.name = 'Enter your name or company contact.';
   }
 
-  if (!trimmedContact) {
-    errors.contact = 'Enter a phone number or email address.';
-  } else if (!isValidEmail(trimmedContact) && !isValidPhone(trimmedContact)) {
-    errors.contact = 'Enter a valid email address or 10-digit phone number.';
+  if (!isValidEmail(trimmedEmail)) {
+    errors.email = 'Enter a valid email address for your quote confirmation.';
+  }
+
+  if (trimmedPhone && !isValidPhone(trimmedPhone)) {
+    errors.phone = 'Enter a valid 10-digit phone number or leave blank.';
   }
 
   if (!input.equipment.trim()) {

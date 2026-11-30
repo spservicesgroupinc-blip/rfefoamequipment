@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { AlertCircle, Check, Clipboard, ClipboardCheck } from 'lucide-react';
+import { AlertCircle, Check, Clipboard, ClipboardCheck, RefreshCw } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import './RequestSections.css';
+
+export type DeliveryStatus = 'sent' | 'local' | 'error';
 
 export interface RequestDraft<Fields> {
   form: Fields;
   reference: string | null;
   isPrepared: boolean;
+  deliveryStatus?: DeliveryStatus;
+  emailSent?: boolean;
+  deliveryError?: string | null;
 }
 
 interface FieldAttributes {
@@ -88,11 +93,29 @@ interface RequestSummaryProps {
   kind: 'quote' | 'service';
   reference: string;
   details: ReadonlyArray<readonly [label: string, value: string]>;
+  deliveryStatus?: DeliveryStatus;
+  emailSent?: boolean;
+  recipientEmail?: string;
+  deliveryError?: string | null;
+  isRetrying?: boolean;
+  onRetrySend?: () => void;
   onEdit: () => void;
   onReset: () => void;
 }
 
-export function RequestSummary({ kind, reference, details, onEdit, onReset }: RequestSummaryProps) {
+export function RequestSummary({
+  kind,
+  reference,
+  details,
+  deliveryStatus = 'local',
+  emailSent = false,
+  recipientEmail,
+  deliveryError,
+  isRetrying = false,
+  onRetrySend,
+  onEdit,
+  onReset,
+}: RequestSummaryProps) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
   const manualCopy = useRef<HTMLTextAreaElement>(null);
   const copyText = [
@@ -117,16 +140,36 @@ export function RequestSummary({ kind, reference, details, onEdit, onReset }: Re
     }
   };
 
+  const summaryHeading =
+    deliveryStatus === 'sent'
+      ? 'Request received'
+      : deliveryStatus === 'error'
+        ? 'Request saved locally'
+        : 'Request ready to share';
+
+  const summaryNote =
+    deliveryStatus === 'sent'
+      ? emailSent && recipientEmail
+        ? `Your contact information was added to our log and a thank-you email was sent to ${recipientEmail}.`
+        : 'Your contact information was logged with the RFE team.'
+      : deliveryStatus === 'error'
+        ? deliveryError || 'Could not send your request automatically. You can retry or copy your summary below.'
+        : 'Copy these details to share with RFE. Automatic confirmation emails and Google Sheet logging activate once your Apps Script web app is connected.';
+
   return (
-    <div className="request-summary" data-testid={`${kind}-confirmation`}>
+    <div className="request-summary" data-testid={`${kind}-confirmation`} data-delivery-status={deliveryStatus}>
       <div className="request-summary-heading">
-        <span className="request-summary-icon"><Check size={20} aria-hidden="true" /></span>
+        <span className={deliveryStatus === 'error' ? 'request-summary-icon request-summary-icon--warning' : 'request-summary-icon'}>
+          {deliveryStatus === 'error' ? <AlertCircle size={20} aria-hidden="true" /> : <Check size={20} aria-hidden="true" />}
+        </span>
         <div>
-          <h4 id={`${kind}-summary-title`} tabIndex={-1}>Request ready to share</h4>
+          <h4 id={`${kind}-summary-title`} tabIndex={-1}>{summaryHeading}</h4>
           <p>Reference {reference}</p>
         </div>
       </div>
-      <p className="request-summary-note">Copy these details to share with RFE. This summary stays in your browser session.</p>
+      <p className={deliveryStatus === 'error' ? 'request-summary-note request-summary-note--error' : 'request-summary-note'}>
+        {summaryNote}
+      </p>
       <dl className="request-summary-details">
         {details.map(([label, value]) => (
           <div key={label}>
@@ -142,7 +185,17 @@ export function RequestSummary({ kind, reference, details, onEdit, onReset }: Re
         </div>
       )}
       <div className="request-summary-actions">
-        <button type="button" className="button button--primary" onClick={copyRequest}>
+        {deliveryStatus === 'error' && onRetrySend && (
+          <button type="button" className="button button--primary" onClick={onRetrySend} disabled={isRetrying}>
+            <RefreshCw size={17} aria-hidden="true" />
+            {isRetrying ? 'Retrying…' : 'Retry sending'}
+          </button>
+        )}
+        <button
+          type="button"
+          className={deliveryStatus === 'error' && onRetrySend ? 'button button--outline' : 'button button--primary'}
+          onClick={copyRequest}
+        >
           {copyStatus === 'copied' ? <ClipboardCheck size={17} aria-hidden="true" /> : <Clipboard size={17} aria-hidden="true" />}
           Copy request
         </button>

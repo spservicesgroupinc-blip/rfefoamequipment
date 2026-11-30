@@ -15,37 +15,53 @@ import {
 test('email and phone validators accept valid formats and reject malformed input', () => {
   assert.equal(isValidEmail('contractor@foamspray.com'), true);
   assert.equal(isValidEmail('not-an-email'), false);
+  assert.equal(isValidEmail('a@b.com,c@d.com'), false);
+  assert.equal(isValidEmail('a@b.com\nBcc:evil@test.com'), false);
   assert.equal(isValidPhone('(555) 234-8910'), true);
   assert.equal(isValidPhone('12345'), false);
 });
 
-test('validateQuoteForm flags missing required inputs and accepts email or phone contact', () => {
+test('validateQuoteForm requires valid email and validates optional phone number', () => {
   const emptyErrors = validateQuoteForm({
     name: '',
-    contact: '',
+    email: '',
+    phone: '',
     equipment: '',
     notes: '',
   });
   assert.equal(hasValidationErrors(emptyErrors), true);
   assert.ok(emptyErrors.name);
-  assert.ok(emptyErrors.contact);
+  assert.ok(emptyErrors.email);
+  assert.equal(emptyErrors.phone, undefined);
   assert.ok(emptyErrors.equipment);
 
-  const validPhoneErrors = validateQuoteForm({
+  const badPhoneErrors = validateQuoteForm({
     name: 'Mike Russell',
-    contact: '555-842-1190',
+    email: 'mike@foamspray.com',
+    phone: '555',
     equipment: 'RH500 Hydraulic Proportioner',
     notes: 'Need 210ft heated hose.',
   });
-  assert.equal(hasValidationErrors(validPhoneErrors), false);
+  assert.equal(hasValidationErrors(badPhoneErrors), true);
+  assert.ok(badPhoneErrors.phone);
 
-  const validEmailErrors = validateQuoteForm({
+  const validEmailOnlyErrors = validateQuoteForm({
     name: 'Sarah Chen',
-    contact: 'sarah@apexinsulation.com',
+    email: 'sarah@apexinsulation.com',
+    phone: '',
     equipment: 'RFE Air-Purge Spray Gun',
     notes: '',
   });
-  assert.equal(hasValidationErrors(validEmailErrors), false);
+  assert.equal(hasValidationErrors(validEmailOnlyErrors), false);
+
+  const validFullErrors = validateQuoteForm({
+    name: 'Mike Russell',
+    email: 'mike@foamspray.com',
+    phone: '555-842-1190',
+    equipment: 'RH500 Hydraulic Proportioner',
+    notes: 'Need 210ft heated hose.',
+  });
+  assert.equal(hasValidationErrors(validFullErrors), false);
 });
 
 test('validateServiceForm validates all required repair fields including issue length', () => {
