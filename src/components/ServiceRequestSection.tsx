@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { ArrowUpRight, CalendarClock, Gauge, Siren, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { SERVICE_CAPABILITIES, SERVICE_TYPE_OPTIONS } from '../data/equipment';
+import { buildServiceRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
 import { generateReferenceCode, getResponseWindow, hasValidationErrors, validateServiceForm } from '../utils/rfeLogic';
 import type { ServiceFormErrors, ServiceFormInput } from '../utils/rfeLogic';
 import { focusInvalidRequestField, focusRequestElement, RequestField, RequestPanel, RequestSummary } from './RequestFields';
@@ -45,7 +46,10 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
   const [draft, setDraft] = useState<RequestDraft<ServiceFormInput>>({ form: emptyService, reference: null, isPrepared: false });
   const [errors, setErrors] = useState<ServiceFormErrors>({});
   const [preparedTickets, setPreparedTickets] = useState<PreparedServiceTicket[]>([]);
-  const { form, reference, isPrepared } = draft;
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const { form, reference, isPrepared, deliveryStatus, emailSent, deliveryError } = draft;
+  const hasEndpoint = Boolean(getAppsScriptUrl());
 
   useLayoutEffect(() => {
     if (!selection) return;
@@ -53,6 +57,9 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
       form: { ...(current.isPrepared ? emptyService : current.form), model: selection.model },
       reference: current.isPrepared ? null : current.reference,
       isPrepared: false,
+      deliveryStatus: undefined,
+      emailSent: undefined,
+      deliveryError: null,
     }));
     setErrors((current) => ({ ...current, model: undefined }));
     return focusRequestElement('service-name', 'service-form');
@@ -68,13 +75,45 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
       form: { ...(current.isPrepared ? emptyService : current.form), serviceType },
       reference: current.isPrepared ? null : current.reference,
       isPrepared: false,
+      deliveryStatus: undefined,
+      emailSent: undefined,
+      deliveryError: null,
     }));
     setErrors((current) => ({ ...current, serviceType: undefined }));
     focusRequestElement('service-name', 'service-form');
   }
 
-  function prepareService(event: FormEvent<HTMLFormElement>) {
+  async function dispatchService(updatedForm: ServiceFormInput, ticketId: string) {
+    setIsSubmitting(true);
+    try {
+      const payload = buildServiceRequestPayload(updatedForm, ticketId, honeypot);
+      const result = await submitInfoRequest(payload);
+      const resolvedId = result.reference;
+      const ticket = {
+        ticketId: resolvedId,
+        model: updatedForm.model,
+        serviceType: updatedForm.serviceType,
+        urgency: updatedForm.urgency,
+      };
+      setPreparedTickets((current) => [ticket, ...current.filter((entry) => entry.ticketId !== resolvedId)]);
+      setDraft({
+        form: updatedForm,
+        reference: resolvedId,
+        isPrepared: true,
+        deliveryStatus: result.status,
+        emailSent: result.status === 'sent' ? result.emailSent : false,
+        deliveryError: result.status === 'error' ? result.message : null,
+      });
+      focusRequestElement('service-summary-title');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function submitService(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const nextErrors = validateServiceForm(form);
     setErrors(nextErrors);
     if (hasValidationErrors(nextErrors)) {
@@ -82,7 +121,7 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
       return;
     }
 
-    const updatedForm = {
+    const updatedForm: ServiceFormInput = {
       ...form,
       name: form.name.trim(),
       phone: form.phone.trim(),
@@ -91,10 +130,12 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
       issue: form.issue.trim(),
     };
     const ticketId = reference ?? generateReferenceCode('RFE-S', preparedTickets.length + 1);
-    const ticket = { ticketId, model: updatedForm.model, serviceType: updatedForm.serviceType, urgency: updatedForm.urgency };
-    setPreparedTickets((current) => [ticket, ...current.filter((entry) => entry.ticketId !== ticketId)]);
-    setDraft({ form: updatedForm, reference: ticketId, isPrepared: true });
-    focusRequestElement('service-summary-title');
+    await dispatchService(updatedForm, ticketId);
+  }
+
+  async function retryService() {
+    if (!reference || isSubmitting) return;
+    await dispatchService(form, reference);
   }
 
   function editService() {
@@ -105,6 +146,7 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
   function resetService() {
     setDraft({ form: emptyService, reference: null, isPrepared: false });
     setErrors({});
+    setHoneypot('');
     focusRequestElement('service-name', 'service-form');
   }
 
@@ -155,7 +197,17 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
 
         <RequestPanel id="service-form" title="Service request" icon={Wrench}>
           {isPrepared && reference ? (
-            <RequestSummary kind="service" reference={reference} onEdit={editService} onReset={resetService}
+            <RequestSummary
+              kind="service"
+              reference={reference}
+              deliveryStatus={deliveryStatus}
+              emailSent={emailSent}
+              recipientEmail={form.email}
+              deliveryError={deliveryError}
+              isRetrying={isSubmitting}
+              onRetrySend={retryService}
+              onEdit={editService}
+              onReset={resetService}
               details={[
                 ['Contact name', form.name],
                 ['Phone', form.phone],
@@ -167,7 +219,18 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
               ]}
             />
           ) : (
-            <form onSubmit={prepareService} aria-labelledby="service-form-title" noValidate className="request-form">
+            <form onSubmit={submitService} aria-labelledby="service-form-title" noValidate className="request-form">
+              <div className="request-honeypot" aria-hidden="true">
+                <label htmlFor="service-website">Website</label>
+                <input
+                  id="service-website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(event) => setHoneypot(event.target.value)}
+                />
+              </div>
               <RequestField id="service-name" label="Contact name" error={errors.name}>
                 {(attributes) => (
                   <input {...attributes} name="name" autoComplete="name" value={form.name}
@@ -224,10 +287,15 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
                 )}
               </RequestField>
               <div className="request-form-actions">
-                <button className="button button--primary" type="submit">
-                  Prepare service request <ArrowUpRight size={17} aria-hidden="true" />
+                <button className="button button--primary" type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit service request' : 'Prepare service request'}
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </button>
-                <p>Creates a summary you can copy and share with RFE.</p>
+                <p>
+                  {hasEndpoint
+                    ? 'Logs your ticket and sends an email confirmation right away.'
+                    : 'Creates a summary you can copy and logs automatically once Apps Script is connected.'}
+                </p>
               </div>
             </form>
           )}
