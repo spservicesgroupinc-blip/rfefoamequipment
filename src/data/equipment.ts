@@ -49,6 +49,8 @@ export const QUOTE_EQUIPMENT_OPTIONS = [
   'Heated Hose & OEM Replacement Parts',
 ] as const;
 
+export const RFE_SPRAY_GUN_PRICE = 895;
+
 export const SERVICE_TYPE_OPTIONS = [
   'Emergency Breakdown Dispatch',
   'Proportioner Calibration & Repair',

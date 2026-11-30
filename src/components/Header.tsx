@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { INSIGHTS_PATH } from '../data/gunCost';
 import { MagneticLink, SelectionIndicator } from '../motion/PointerEffects';
 import { useMediaQuery } from '../motion/SiteMotion';
 import { BrandLogo } from './BrandLogo';
@@ -50,14 +51,17 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
   return active;
 }
 
-export function Header() {
+export function Header({ insights = false }: { insights?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const compact = useMediaQuery('(max-width: 54rem)');
+  const compact = useMediaQuery('(max-width: 60rem)');
   const header = useRef<HTMLElement>(null);
   const active = useActiveNavigation(header);
   const menuButton = useRef<HTMLButtonElement>(null);
   const firstMenuLink = useRef<HTMLAnchorElement>(null);
   const closeMenu = () => setMenuOpen(false);
+  const closeAfterNavigation = () => {
+    if (menuOpen) requestAnimationFrame(closeMenu);
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -67,20 +71,25 @@ export function Header() {
     }
 
     firstMenuLink.current?.focus({ preventScroll: true });
-    function dismissOutside(event: PointerEvent) {
+    function dismissOutside(event: Event) {
       if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false);
     }
+    function dismissOnFocus(event: FocusEvent) {
+      // A touch tap can clear focus before WebKit activates the link.
+      if (event.target !== document.body && event.target !== document.documentElement) dismissOutside(event);
+    }
     document.addEventListener('pointerdown', dismissOutside);
-    return () => document.removeEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOnFocus);
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('focusin', dismissOnFocus);
+    };
   }, [compact, menuOpen]);
 
   return (
     <header
       ref={header}
       className="site-header"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
-      }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen) {
           closeMenu();
@@ -89,22 +98,23 @@ export function Header() {
       }}
     >
       <div className="page-shell header-inner">
-        <a className="header-brand" href="#top" aria-label="RFE Foam Equipment home" onClick={closeMenu}>
+        <a className="header-brand" href={insights ? '/#top' : '#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
           <BrandLogo />
         </a>
 
         <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
           {navigation.map(({ href, label }, index) => (
-            <a key={href} href={href} ref={index === 0 ? firstMenuLink : undefined} onClick={closeMenu}
+            <a key={href} href={insights ? `/${href}` : href} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
               aria-current={active === href ? 'location' : undefined}>
               {label}
               {active === href && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
             </a>
           ))}
+          <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={insights ? 'location' : undefined}>Insights</a>
         </nav>
 
         <div className="header-actions">
-          <MagneticLink className="button button--primary header-quote" href="#quote-form" onClick={closeMenu}>
+          <MagneticLink className="button button--primary header-quote" href={insights ? '/#quote-form' : '#quote-form'} onClick={closeMenu}>
             Request a quote <ArrowUpRight size={16} aria-hidden="true" />
           </MagneticLink>
           <button

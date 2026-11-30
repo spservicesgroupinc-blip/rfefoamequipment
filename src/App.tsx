@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { EquipmentItem } from './data/equipment';
 import { EQUIPMENT_CATALOG } from './data/equipment';
 import { getComparison } from './data/comparisons';
+import { CARTRIDGE_ARTICLE_PATH, INSIGHTS_PATH } from './data/gunCost';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { OurStorySection } from './components/OurStorySection';
@@ -13,8 +14,10 @@ import { EquipmentSpecModal } from './components/EquipmentSpecModal';
 import { CompareSection } from './components/CompareSection';
 import { ComparisonPage } from './components/ComparisonPage';
 import { Footer } from './components/Footer';
+import { InsightsTeaser } from './components/InsightsTeaser';
 
 const featuredEquipment = EQUIPMENT_CATALOG.find((item) => item.featured) ?? EQUIPMENT_CATALOG[0];
+const InsightsPage = lazy(() => import('./components/Insights'));
 
 function comparisonFromLocation(): string | null {
   const slug = window.location.pathname.replace(/^\/compare\/?/, '').replace(/\/$/, '');
@@ -22,7 +25,11 @@ function comparisonFromLocation(): string | null {
 }
 
 export default function App() {
-  const [quoteSelection, setQuoteSelection] = useState<{ option: string } | null>(null);
+  const [quoteSelection, setQuoteSelection] = useState<{ option: string } | null>(() => {
+    const equipmentId = new URLSearchParams(window.location.search).get('equipment');
+    const item = EQUIPMENT_CATALOG.find(({ id }) => id === equipmentId);
+    return item ? { option: item.quoteOption } : null;
+  });
   const [serviceSelection, setServiceSelection] = useState<{ model: string } | null>(null);
   const [inspectedItem, setInspectedItem] = useState<EquipmentItem | null>(null);
   const [comparisonSlug, setComparisonSlug] = useState<string | null>(comparisonFromLocation);
@@ -80,20 +87,33 @@ export default function App() {
     setServiceSelection({ model: `${item.name} (${item.modelCode})` });
   }
 
+  const path = window.location.pathname.replace(/\/$/, '');
+  const isArticle = path === CARTRIDGE_ARTICLE_PATH;
+  const inInsights = isArticle || path === INSIGHTS_PATH;
+
   return (
     <div id="top">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header />
+      <Header insights={inInsights} />
       <main id="main-content" tabIndex={-1}>
-        <HeroSection equipment={featuredEquipment} onInspect={() => setInspectedItem(featuredEquipment)} />
-        <OurStorySection equipment={featuredEquipment} />
-        <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
-        <CompareSection onOpenComparison={openComparison} />
-        <DurabilitySection />
-        <ServiceRequestSection selection={serviceSelection} />
-        <QuoteRequestSection selection={quoteSelection} />
+        {inInsights ? (
+          <Suspense fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
+            <InsightsPage article={isArticle} />
+          </Suspense>
+        ) : (
+          <>
+            <HeroSection equipment={featuredEquipment} onInspect={() => setInspectedItem(featuredEquipment)} />
+            <OurStorySection equipment={featuredEquipment} />
+            <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
+            <InsightsTeaser homepage />
+            <CompareSection onOpenComparison={openComparison} />
+            <DurabilitySection />
+            <ServiceRequestSection selection={serviceSelection} />
+            <QuoteRequestSection selection={quoteSelection} />
+          </>
+        )}
       </main>
-      <Footer />
+      <Footer insights={inInsights} />
       {inspectedItem && (
         <EquipmentSpecModal
           item={inspectedItem}

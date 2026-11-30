@@ -1,8 +1,10 @@
 import { ArrowUp } from 'lucide-react';
+import { INSIGHTS_PATH } from '../data/gunCost';
 import { BrandLogo } from './BrandLogo';
 import './Footer.css';
 
-export function Footer() {
+export function Footer({ insights = false }: { insights?: boolean }) {
+  const home = insights ? '/' : '';
   return (
     <footer className="site-footer">
       <div className="page-shell">
@@ -12,11 +14,12 @@ export function Footer() {
             <p>Spray foam equipment, parts, and repair direct from our family-owned shop.</p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
-            <a href="#equipment">Equipment</a>
-            <a href="#compare">Compare</a>
-            <a href="#our-story">Our story</a>
-            <a href="#service">Service &amp; repair</a>
-            <a href="#quote-form">Request a quote</a>
+            <a href={`${home}#equipment`}>Equipment</a>
+            <a href={`${home}#compare`}>Compare</a>
+            <a href={INSIGHTS_PATH}>Insights</a>
+            <a href={`${home}#our-story`}>Our story</a>
+            <a href={`${home}#service`}>Service &amp; repair</a>
+            <a href={`${home}#quote-form`}>Request a quote</a>
           </nav>
           <a href="#top" className="footer-top">
             Back to top

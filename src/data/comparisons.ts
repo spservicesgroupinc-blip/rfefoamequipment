@@ -1,3 +1,5 @@
+import { RFE_SPRAY_GUN_PRICE } from './equipment';
+
 export interface ComparisonSpec {
   label: string;
   rfe: string;
@@ -143,13 +145,13 @@ export const COMPARISONS: Comparison[] = [
     slug: 'rfe-gun-vs-graco-fusion-fx',
     category: 'Gun',
     title: 'RFE Air-Purge Gun vs Graco Fusion FX',
-    headline: 'A working gun for $985, not $4,150.',
+    headline: `A serviceable spray foam gun for ${money(RFE_SPRAY_GUN_PRICE)}.`,
     summary:
       'The Fusion FX is Graco’s newest gun: light, dual-mode, with a quick-swap chamber. It also costs $4,150 before a single cartridge. The RFE air-purge gun does the daily work for under a thousand dollars.',
     rfe: {
       name: 'RFE Air-Purge Spray Gun',
       model: 'RFE-APG-01',
-      price: 985,
+      price: RFE_SPRAY_GUN_PRICE,
       image: '/assets/aistudio/branded_gun_0a67063b.png',
       imageAlt: 'RFE Foam Equipment black air-purge spray gun with stainless trigger and shutoff manifold',
     },
@@ -162,10 +164,10 @@ export const COMPARISONS: Comparison[] = [
       imageAlt: 'Graco Fusion FX spray foam gun with round mix chambers',
       sourceUrl: 'https://christianfab.com/graco-fusion-fx-gun-with-round-mix-chambers/',
     },
-    savings: 3165,
-    savingsPercent: 76,
+    savings: 4150 - RFE_SPRAY_GUN_PRICE,
+    savingsPercent: Math.round(100 * (1 - RFE_SPRAY_GUN_PRICE / 4150)),
     specs: [
-      { label: 'Price', rfe: '$985', competitor: '$4,150', rfeWins: true },
+      { label: 'Price', rfe: money(RFE_SPRAY_GUN_PRICE), competitor: '$4,150', rfeWins: true },
       { label: 'Purge type', rfe: 'Air purge', competitor: 'QuickFlex: air purge or ClearShot' },
       { label: 'Max fluid pressure', rfe: '3,500 PSI', competitor: 'Fusion-rated' },
       { label: 'Air inlet', rfe: '80–125 PSI', competitor: 'Shop air' },
@@ -176,7 +178,7 @@ export const COMPARISONS: Comparison[] = [
       { label: 'Consumables', rfe: 'No cartridges to stock', competitor: 'ClearShot cartridges in CS mode' },
     ],
     rfeAdvantages: [
-      'Save $3,165 per gun — enough to put three extra guns on the truck.',
+      `Save ${money(4150 - RFE_SPRAY_GUN_PRICE)} per gun at purchase.`,
       'Air purge clears the chamber without solvent and without buying cartridges.',
       'Side seal blocks come off fast, so a rebuild happens on the tailgate, not in the shop.',
       'Hard-anodized billet body and a stainless trigger built for gloved hands.',
@@ -193,11 +195,11 @@ export const COMPARISONS: Comparison[] = [
     title: 'RFE Air-Purge Gun vs Carlisle ST1',
     headline: 'Three-quarters off the gun in your hand.',
     summary:
-      'The Carlisle (Binks) ST1 is a well-regarded gun with a coated body and a balanced handle. At $3,800 with the accessory kit, it costs nearly four times the RFE air-purge gun.',
+      'The Carlisle (Binks) ST1 is a well-regarded gun with a coated body and a balanced handle. At $3,800 with the accessory kit, it costs more than four times the RFE air-purge gun.',
     rfe: {
       name: 'RFE Air-Purge Spray Gun',
       model: 'RFE-APG-01',
-      price: 985,
+      price: RFE_SPRAY_GUN_PRICE,
       image: '/assets/aistudio/branded_gun_0a67063b.png',
       imageAlt: 'RFE Foam Equipment black air-purge spray gun with stainless trigger and shutoff manifold',
     },
@@ -210,10 +212,10 @@ export const COMPARISONS: Comparison[] = [
       imageAlt: 'Carlisle ST1 spray foam gun with accessory kit',
       sourceUrl: 'https://christianfab.com/carlisle-st1-spray-gun-w-accessories/',
     },
-    savings: 2815,
-    savingsPercent: 74,
+    savings: 3800 - RFE_SPRAY_GUN_PRICE,
+    savingsPercent: Math.round(100 * (1 - RFE_SPRAY_GUN_PRICE / 3800)),
     specs: [
-      { label: 'Price', rfe: '$985', competitor: '$3,800', rfeWins: true },
+      { label: 'Price', rfe: money(RFE_SPRAY_GUN_PRICE), competitor: '$3,800', rfeWins: true },
       { label: 'Purge type', rfe: 'Air purge', competitor: 'Air purge' },
       { label: 'Max fluid pressure', rfe: '3,500 PSI', competitor: 'ST1 rated' },
       { label: 'Body finish', rfe: 'Hard-anodized billet', competitor: 'Ultra Onyx coated' },
@@ -223,7 +225,7 @@ export const COMPARISONS: Comparison[] = [
       { label: 'Kit contents', rfe: 'Gun, ready to spray', competitor: 'Gun with accessory kit' },
     ],
     rfeAdvantages: [
-      'Save $2,815 against the ST1 accessory kit.',
+      `Save ${money(3800 - RFE_SPRAY_GUN_PRICE)} against the ST1 accessory kit.`,
       'Same air-purge approach, so there’s no solvent and no cartridge inventory.',
       'Quick-disconnect side seals mean a field rebuild instead of a trip back to the shop.',
       'One gun price, no kit upsell.',
