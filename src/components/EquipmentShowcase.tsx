@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { EQUIPMENT_CATALOG, type EquipmentCategory, type EquipmentItem } from '../data/equipment';
+import { MagneticButton, SelectionIndicator, TiltCard } from '../motion/PointerEffects';
 import { filterEquipment } from '../utils/rfeLogic';
 import { ResilientImage } from './ResilientImage';
 import './EquipmentShowcase.css';
@@ -44,6 +45,7 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
               onClick={() => setCategory(filter.id)}
             >
               {filter.label}
+              {category === filter.id && <SelectionIndicator id="equipment-filter" className="equipment-filter-indicator" />}
             </button>
           ))}
         </div>
@@ -55,7 +57,7 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
           data-filtered={category !== 'all'}
         >
           {equipment.map((item) => (
-            <article key={item.id} className="equipment-card">
+            <TiltCard key={item.id} className="equipment-card" featured={item.featured}>
               <div className="equipment-visual" data-category={item.category}>
                 <span className="equipment-model">{item.modelCode}</span>
                 <ResilientImage
@@ -79,14 +81,14 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
                   ))}
                 </dl>
                 <div className="equipment-card__actions">
-                  <button
+                  <MagneticButton
                     type="button"
                     className="button button--primary equipment-card__quote"
                     aria-label={`Get a quote for ${item.name}`}
                     onClick={() => onSelectForQuote(item)}
                   >
                     Get a quote <ArrowUpRight size={16} aria-hidden="true" />
-                  </button>
+                  </MagneticButton>
                   <button
                     type="button"
                     className="equipment-spec-link"
@@ -98,7 +100,7 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
                   </button>
                 </div>
               </div>
-            </article>
+            </TiltCard>
           ))}
         </div>
       </div>

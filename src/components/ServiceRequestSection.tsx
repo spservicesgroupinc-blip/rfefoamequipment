@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { ArrowUpRight, CalendarClock, Gauge, Siren, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { SERVICE_CAPABILITIES, SERVICE_TYPE_OPTIONS } from '../data/equipment';
+import { MagneticButton, SelectionIndicator, TiltButton } from '../motion/PointerEffects';
 import { buildServiceRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
 import { generateReferenceCode, getResponseWindow, hasValidationErrors, validateServiceForm } from '../utils/rfeLogic';
 import type { ServiceFormErrors, ServiceFormInput } from '../utils/rfeLogic';
@@ -164,10 +165,12 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
           <div className="service-options" role="group" aria-label="Service categories">
             {SERVICE_CAPABILITIES.map((capability) => {
               const Icon = capabilityIcons[capability.id] ?? Wrench;
+              const selected = form.serviceType === capability.serviceTypeValue;
               return (
-                <button key={capability.id} type="button" className="service-option" aria-controls="service-form"
-                  aria-pressed={form.serviceType === capability.serviceTypeValue}
+                <TiltButton key={capability.id} type="button" className="service-option" aria-controls="service-form"
+                  aria-pressed={selected}
                   onClick={() => selectCapability(capability.serviceTypeValue)}>
+                  {selected && <SelectionIndicator id="service-category" className="service-selection-indicator" />}
                   <span className="service-option-icon"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
                   <span className="service-option-content">
                     <strong>{capability.title}</strong>
@@ -175,7 +178,7 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
                     <span className="service-option-time">{capability.turnaround}</span>
                   </span>
                   <ArrowUpRight size={17} className="service-option-arrow" aria-hidden="true" />
-                </button>
+                </TiltButton>
               );
             })}
           </div>
@@ -290,10 +293,10 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
                 )}
               </RequestField>
               <div className="request-form-actions">
-                <button className="button button--primary" type="submit" disabled={isSubmitting}>
+                  <MagneticButton className="button button--primary" type="submit" disabled={isSubmitting}>
                   {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit service request' : 'Prepare service request'}
                   <ArrowUpRight size={17} aria-hidden="true" />
-                </button>
+                  </MagneticButton>
                 <p>
                   {hasEndpoint
                     ? 'Logs your ticket and sends an email confirmation right away.'

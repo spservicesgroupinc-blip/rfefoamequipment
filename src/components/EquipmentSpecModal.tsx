@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ArrowUpRight, Check, Wrench, X } from 'lucide-react';
 import type { EquipmentItem } from '../data/equipment';
+import { MagneticButton } from '../motion/PointerEffects';
 import { ResilientImage } from './ResilientImage';
 import './EquipmentShowcase.css';
 
@@ -36,6 +37,7 @@ export function EquipmentSpecModal({ item, onClose, onQuoteItem, onServiceItem }
     <dialog
       ref={dialogRef}
       className="equipment-dialog"
+      data-lenis-prevent=""
       aria-labelledby="spec-modal-title"
       onCancel={(event) => {
         event.preventDefault();
@@ -99,7 +101,7 @@ export function EquipmentSpecModal({ item, onClose, onQuoteItem, onServiceItem }
         </div>
       </div>
       <footer className="equipment-dialog__actions">
-        <button
+        <MagneticButton
           type="button"
           className="button button--primary"
           onClick={() => {
@@ -108,7 +110,7 @@ export function EquipmentSpecModal({ item, onClose, onQuoteItem, onServiceItem }
           }}
         >
           Get a quote <ArrowUpRight size={17} aria-hidden="true" />
-        </button>
+        </MagneticButton>
         <button
           type="button"
           className="button button--outline equipment-dialog__service"

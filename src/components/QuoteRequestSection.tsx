@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { QUOTE_EQUIPMENT_OPTIONS } from '../data/equipment';
+import { MagneticButton } from '../motion/PointerEffects';
 import { buildQuoteRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
 import { generateReferenceCode, hasValidationErrors, validateQuoteForm } from '../utils/rfeLogic';
 import type { QuoteFormErrors, QuoteFormInput } from '../utils/rfeLogic';
@@ -191,10 +192,10 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
                 )}
               </RequestField>
               <div className="request-form-actions">
-                <button className="button button--primary" type="submit" disabled={isSubmitting}>
+                  <MagneticButton className="button button--primary" type="submit" disabled={isSubmitting}>
                   {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit quote request' : 'Prepare quote request'}
                   <ArrowUpRight size={17} aria-hidden="true" />
-                </button>
+                  </MagneticButton>
                 <p>
                   {hasEndpoint
                     ? 'Logs your contact details and sends an email confirmation right away.'

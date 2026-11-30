@@ -36,7 +36,6 @@
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .service-option:hover {
@@ -46,8 +45,16 @@
 
 .service-option[aria-pressed="true"] {
   border-color: #706050;
+}
+
+.service-selection-indicator {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
   background: #eae0d1;
   box-shadow: inset 3px 0 0 var(--brand-red);
+  pointer-events: none;
 }
 
 .service-option-icon {
@@ -90,8 +97,10 @@
   transition: transform 160ms ease;
 }
 
-.service-option:hover .service-option-arrow {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-option:hover .service-option-arrow {
+    transform: translate(2px, -2px);
+  }
 }
 
 .quote-request-section {
