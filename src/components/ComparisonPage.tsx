@@ -1,0 +1,166 @@
+import { ArrowLeft, ArrowUpRight, BadgeCheck, ExternalLink } from 'lucide-react';
+import { useEffect } from 'react';
+import type { Comparison } from '../data/comparisons';
+import { formatPrice } from '../data/comparisons';
+import { BrandLogo } from './BrandLogo';
+import './ComparisonPage.css';
+
+interface ComparisonPageProps {
+  comparison: Comparison;
+  onNavigateHome: () => void;
+  onRequestQuote: (option: string) => void;
+}
+
+export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: ComparisonPageProps) {
+  const { rfe, competitor } = comparison;
+
+  useEffect(() => {
+    document.title = `${comparison.title} | RFE Foam Equipment`;
+    return () => {
+      document.title = 'RFE Foam Equipment | Commercial Spray Foam Sales & Repair';
+    };
+  }, [comparison.title]);
+
+  return (
+    <div className="compare-page">
+      <header className="compare-topbar">
+        <div className="page-shell compare-topbar-inner">
+          <a className="compare-brand" href="#top" onClick={onNavigateHome} aria-label="RFE Foam Equipment home">
+            <BrandLogo />
+          </a>
+          <button className="compare-back" type="button" onClick={onNavigateHome}>
+            <ArrowLeft size={16} aria-hidden="true" /> All comparisons
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section className="compare-hero">
+          <div className="page-shell">
+            <p className="section-kicker">{comparison.category} comparison</p>
+            <h1 className="compare-title">{comparison.title}</h1>
+            <p className="compare-headline">{comparison.headline}</p>
+            <p className="compare-summary">{comparison.summary}</p>
+
+            <div className="compare-savings" role="group" aria-label="Price comparison">
+              <div>
+                <span>RFE price</span>
+                <strong>{formatPrice(rfe.price)}</strong>
+              </div>
+              <div>
+                <span>{competitor.brand} price</span>
+                <strong className="compare-price-struck">{formatPrice(competitor.price)}</strong>
+              </div>
+              <div className="compare-savings-callout">
+                <span>You keep</span>
+                <strong>{formatPrice(comparison.savings)}</strong>
+                <em>{comparison.savingsPercent}% less</em>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="compare-machines" aria-label="Equipment side by side">
+          <div className="page-shell compare-machines-grid">
+            <article className="compare-card compare-card--rfe">
+              <p className="compare-card-tag">RFE Foam Equipment</p>
+              <div className="compare-card-image">
+                <img src={rfe.image} alt={rfe.imageAlt} />
+              </div>
+              <h2>{rfe.name}</h2>
+              <p className="compare-card-model">Model {rfe.model}</p>
+              <p className="compare-card-price">{formatPrice(rfe.price)}</p>
+              <button
+                className="button button--primary"
+                type="button"
+                onClick={() => onRequestQuote(rfe.name)}
+              >
+                Request a quote <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
+            </article>
+
+            <article className="compare-card">
+              <p className="compare-card-tag">{competitor.brand}</p>
+              <div className="compare-card-image">
+                <img src={competitor.image} alt={competitor.imageAlt} />
+              </div>
+              <h2>{competitor.name}</h2>
+              <p className="compare-card-model">SKU {competitor.model}</p>
+              <p className="compare-card-price compare-card-price--muted">{formatPrice(competitor.price)}</p>
+              <a className="button button--outline" href={competitor.sourceUrl} target="_blank" rel="noreferrer">
+                See listed price <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section className="compare-specs">
+          <div className="page-shell">
+            <h2 className="compare-section-title">Spec for spec</h2>
+            <div className="compare-table-wrap">
+              <table className="compare-table">
+                <caption className="sr-only">
+                  Specification comparison of {rfe.name} and {competitor.name}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Specification</th>
+                    <th scope="col">{rfe.name}</th>
+                    <th scope="col">{competitor.brand}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.specs.map((spec) => (
+                    <tr key={spec.label}>
+                      <th scope="row">{spec.label}</th>
+                      <td className={spec.rfeWins ? 'compare-win' : undefined}>{spec.rfe}</td>
+                      <td>{spec.competitor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="compare-why">
+          <div className="page-shell compare-why-grid">
+            <div>
+              <h2 className="compare-section-title">Why crews switch</h2>
+              <ul className="compare-points">
+                {comparison.rfeAdvantages.map((point) => (
+                  <li key={point}>
+                    <BadgeCheck size={20} aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <aside className="compare-notes">
+              <h2>About the {competitor.brand} listing</h2>
+              <ul>
+                {comparison.competitorNotes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+              <p className="compare-disclaimer">
+                Competitor price and specifications quoted from the Christian Fabrication listing
+                linked above, captured November 2026. Dealer pricing changes; confirm before you buy.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <section className="compare-cta">
+          <div className="page-shell">
+            <h2>Put the {formatPrice(comparison.savings)} back in the business.</h2>
+            <p>Tell us the job and we’ll spec the {rfe.name} with the hose and gun to match.</p>
+            <button className="button button--primary" type="button" onClick={() => onRequestQuote(rfe.name)}>
+              Get pricing on the {rfe.name} <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

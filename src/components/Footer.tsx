@@ -13,6 +13,7 @@ export function Footer() {
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <a href="#equipment">Equipment</a>
+            <a href="#compare">Compare</a>
             <a href="#our-story">Our story</a>
             <a href="#service">Service &amp; repair</a>
             <a href="#quote-form">Request a quote</a>
