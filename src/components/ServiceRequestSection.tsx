@@ -114,7 +114,10 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
         <div className="request-intro">
           <p className="section-kicker">Service &amp; repair</p>
           <h2 id="service-section-title" className="section-title">Get back to work.</h2>
-          <p className="section-intro">Find help for your proportioner, spray gun, transfer pump, or complete spray rig.</p>
+          <p className="section-intro">
+            If your rig is down or due for maintenance, tell us what you run and what you’re seeing.
+            We handle diagnostics, calibration, and gun and pump rebuilds.
+          </p>
 
           <div className="service-options" role="group" aria-label="Service categories">
             {SERVICE_CAPABILITIES.map((capability) => {

@@ -68,7 +68,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     featured: true,
     summary:
       'High-output hydraulic proportioner with industrial touchscreen controls, dual mechanical pressure gauges, and rapid-access horizontal pumps built for daily commercial spraying.',
-    hoverHighlight: 'Continuous 3,000 PSI hydraulic drive engineered for zero pressure drop across long hose runs.',
+    hoverHighlight: 'The 1:1 hydraulic drive supports up to 310 ft of heated hose. Side-mounted pumps are accessible for service.',
     specs: [
       { label: 'Max Working Pressure', value: '3,000 PSI' },
       { label: 'Max Output Flow', value: '45 lb/min' },
@@ -166,8 +166,8 @@ export const SERVICE_CAPABILITIES: ServiceCapability[] = [
 export const DURABILITY_PILLARS: DurabilityPillar[] = [
   {
     number: '01.',
-    title: 'Zero-Downtime Hydraulic Architecture',
-    metric: '3,000 PSI Continuous',
+    title: 'Serviceable Hydraulic Design',
+    metric: '3,000 PSI Max Working Pressure',
     detail:
       'Oversized hydraulic manifolds and heavy-duty steel frames absorb trailer vibration, rough terrain, and 10-hour commercial pours.',
     guarantee: 'Every machine is wet-tested under full thermal load before leaving our shop floor.',
@@ -178,7 +178,7 @@ export const DURABILITY_PILLARS: DurabilityPillar[] = [
     metric: 'Same-Day Shipping',
     detail:
       'Critical wear items—side seals, mix chambers, O-rings, transfer pump packings, and heater sensors—stay stocked and ready to ship.',
-    guarantee: 'Direct part matching by model number with zero distributor runaround.',
+    guarantee: 'Give us your model number and we’ll help match the part before you order.',
   },
   {
     number: '03.',

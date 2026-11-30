@@ -257,7 +257,7 @@ img {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 3vw, 2.75rem);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
 }
 
 .header-nav a {
@@ -290,7 +290,7 @@ img {
   display: none;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 54rem) {
   :root {
     --header-height: 4.25rem;
   }

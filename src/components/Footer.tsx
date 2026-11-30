@@ -9,10 +9,11 @@ export function Footer() {
         <div className="footer-content">
           <div className="footer-identity">
             <div className="footer-logo"><BrandLogo /></div>
-            <p>Commercial spray foam sales &amp; service</p>
+            <p>Family-owned spray foam equipment &amp; repair</p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <a href="#equipment">Equipment</a>
+            <a href="#our-story">Our story</a>
             <a href="#service">Service &amp; repair</a>
             <a href="#quote-form">Request a quote</a>
           </nav>

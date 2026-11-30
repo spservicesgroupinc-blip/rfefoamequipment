@@ -80,12 +80,13 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
     <section className="quote-request-section section-space" aria-labelledby="quote-section-title">
       <div className="page-shell request-layout">
         <div className="request-intro">
-          <p className="section-kicker">Equipment sales</p>
-          <h2 id="quote-section-title" className="section-title">Build your next rig.</h2>
+          <p className="section-kicker">Direct equipment sales</p>
+          <h2 id="quote-section-title" className="section-title">Price your next setup.</h2>
           <p className="section-intro">
-            Tell us what your crew needs, from a replacement gun to a complete commercial spray rig.
+            Replacing a gun or adding a second rig? Tell us what your crew runs and what you need next.
+            Include hose length and voltage if you know them.
           </p>
-          <p className="quote-sales-note">Direct equipment sales and commercial financing available.</p>
+          <p className="quote-sales-note">Commercial financing is available.</p>
         </div>
 
         <RequestPanel id="quote-form" title="Request a quote" icon={FileText}>

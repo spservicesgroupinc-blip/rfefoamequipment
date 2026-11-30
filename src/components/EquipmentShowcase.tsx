@@ -30,7 +30,7 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
             <h2 id="equipment-title" className="section-title">Equip your rig.</h2>
           </div>
           <p className="section-intro">
-            Compare proportioners, spray guns, and transfer pumps for your setup.
+            Compare proportioners, spray guns, and transfer pumps. Request direct pricing for a replacement or a complete rig.
           </p>
         </div>
 

@@ -12,7 +12,8 @@ export function DurabilitySection() {
             Keep your rig <span>running.</span>
           </h2>
           <p className="section-intro">
-            Serviceable spray foam equipment, stocked OEM parts, and technicians who work on commercial spray rigs.
+            A breakdown costs crew time. Keep your rig ready with equipment you can service, OEM wear parts on the
+            shelf, and a shop that knows which part fits.
           </p>
         </div>
 

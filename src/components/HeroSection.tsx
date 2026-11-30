@@ -33,20 +33,21 @@ export function HeroSection({ equipment, onInspect }: HeroSectionProps) {
     <section className="hero" aria-labelledby="hero-title">
       <div className="page-shell hero-body">
         <div className="hero-copy">
-          <p className="section-kicker">Commercial spray foam equipment</p>
+          <p className="section-kicker">Family-owned spray foam equipment</p>
           <h1 id="hero-title">
-            <span>Built to spray.</span>
-            <span>Built to last.</span>
+            <span>Built for your</span>{' '}
+            <span>bottom line.</span>
           </h1>
           <p className="hero-intro">
-            Hydraulic proportioners, spray guns and transfer pumps, backed by OEM parts and expert rig repair.
+            Buy commercial hydraulic proportioners direct. Get a clear price, OEM parts on the shelf,
+            and repair support from the shop that sold you the rig.
           </p>
           <div className="hero-actions">
             <a className="button button--primary" href="#equipment">
               Explore equipment <ArrowDownRight size={19} aria-hidden="true" />
             </a>
-            <a className="button button--outline-light" href="#service">
-              Service &amp; repair <ArrowRight size={17} aria-hidden="true" />
+            <a className="button button--outline-light" href="#quote-form">
+              Request pricing <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>

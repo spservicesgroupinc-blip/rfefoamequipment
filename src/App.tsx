@@ -3,6 +3,7 @@ import type { EquipmentItem } from './data/equipment';
 import { EQUIPMENT_CATALOG } from './data/equipment';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { OurStorySection } from './components/OurStorySection';
 import { EquipmentShowcase } from './components/EquipmentShowcase';
 import { DurabilitySection } from './components/DurabilitySection';
 import { ServiceRequestSection } from './components/ServiceRequestSection';
@@ -33,6 +34,7 @@ export default function App() {
       <Header />
       <main id="main-content" tabIndex={-1}>
         <HeroSection equipment={featuredEquipment} onInspect={() => setInspectedItem(featuredEquipment)} />
+        <OurStorySection equipment={featuredEquipment} />
         <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
         <DurabilitySection />
         <ServiceRequestSection selection={serviceSelection} />
