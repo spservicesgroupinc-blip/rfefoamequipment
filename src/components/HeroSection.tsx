@@ -139,10 +139,7 @@ export function HeroSection({ equipment, onInspect }: HeroSectionProps) {
           <figcaption className="hero-placard">
             <div>
               <p className="hero-placard-category">{equipment.categoryLabel}</p>
-              <p className="hero-placard-name">
-                <span>{equipment.name}</span>
-                <span className="hero-placard-compact-name">{equipment.name.split(' ')[0]}</span>
-              </p>
+              <p className="hero-placard-name">{equipment.name}</p>
             </div>
             <MagneticButton type="button" onClick={onInspect} className="hero-spec-button" aria-label="View specs for the RH500" aria-haspopup="dialog">
               <span>View specs</span> <ArrowUpRight size={17} aria-hidden="true" />

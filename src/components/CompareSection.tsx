@@ -8,7 +8,7 @@ interface CompareSectionProps {
 
 export function CompareSection({ onOpenComparison }: CompareSectionProps) {
   return (
-    <section className="compare-section section-space" id="compare" aria-labelledby="compare-heading">
+    <section className="compare-section section-space" id="compare" aria-labelledby="compare-heading" tabIndex={-1}>
       <div className="page-shell">
         <p className="section-kicker">Side by side</p>
         <h2 className="section-title" id="compare-heading">RFE vs the big brands</h2>
@@ -22,11 +22,11 @@ export function CompareSection({ onOpenComparison }: CompareSectionProps) {
             <article className="compare-tile" key={item.slug}>
               <div className="compare-tile-images">
                 <figure>
-                  <img src={item.rfe.image} alt={item.rfe.imageAlt} />
+                  <img src={item.rfe.image} alt={item.rfe.imageAlt} loading="lazy" decoding="async" />
                   <figcaption>RFE</figcaption>
                 </figure>
                 <figure>
-                  <img src={item.competitor.image} alt={item.competitor.imageAlt} />
+                  <img src={item.competitor.image} alt={item.competitor.imageAlt} loading="lazy" decoding="async" />
                   <figcaption>{item.competitor.brand}</figcaption>
                 </figure>
               </div>

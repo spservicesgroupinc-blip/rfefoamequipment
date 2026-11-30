@@ -12,7 +12,7 @@ const desktopQuery = '(min-width: 54rem) and (hover: hover) and (pointer: fine) 
 const MotionPreferences = createContext({ reduced: false, desktop: false });
 const loadMotionFeatures = () => import('./motionFeatures').then(({ default: features }) => features);
 
-function useMediaQuery(query: string) {
+export function useMediaQuery(query: string) {
   const subscribe = useCallback((notify: () => void) => {
     const media = window.matchMedia(query);
     media.addEventListener('change', notify);

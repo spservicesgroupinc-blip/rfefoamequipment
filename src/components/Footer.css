@@ -87,6 +87,20 @@
   font-size: inherit;
 }
 
+@media (max-width: 48rem) {
+  .footer-content { gap: 1.125rem; }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+    width: 100%;
+  }
+
+  .footer-top-icon { border-radius: 50%; }
+  .footer-domain { font-family: var(--font-sans); }
+}
+
 @media (min-width: 53rem) {
   .footer-content {
     grid-template-columns: 1fr auto auto;

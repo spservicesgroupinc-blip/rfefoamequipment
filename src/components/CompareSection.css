@@ -5,7 +5,7 @@
 
 .compare-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   gap: 1.25rem;
   margin-top: 2.25rem;
 }
@@ -99,4 +99,82 @@
 .compare-tile .button {
   margin-top: auto;
   align-self: flex-start;
+}
+
+@media (max-width: 48rem) {
+  .compare-grid { margin-top: 1.5rem; }
+
+  .compare-tile {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .compare-tile-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: #fffdf9;
+  }
+
+  .compare-tile-images figure {
+    grid-template-rows: auto auto;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .compare-tile-images img {
+    height: clamp(7rem, 36vw, 10.25rem);
+    padding: 0.625rem;
+  }
+
+  .compare-tile-images figcaption {
+    padding: 0 0.5rem 0.75rem;
+    color: var(--muted);
+    background: transparent;
+    font: 650 0.75rem / 1.35 var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .compare-tile-category,
+  .compare-tile-save {
+    color: #922421;
+    font: 650 0.8125rem / 1.4 var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .compare-tile h3 {
+    font: 700 1.25rem / 1.2 var(--font-sans);
+    letter-spacing: -0.035em;
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .compare-tile-prices {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.625rem;
+  }
+
+  .compare-tile-prices strong {
+    font: 700 1.25rem / 1.2 var(--font-sans);
+    letter-spacing: -0.035em;
+  }
+
+  .compare-tile .button { margin-top: 0.125rem; }
+}
+
+@media (max-width: 42rem) {
+  .compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .compare-tile + .compare-tile {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
 }

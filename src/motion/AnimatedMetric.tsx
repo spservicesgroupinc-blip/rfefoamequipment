@@ -5,7 +5,7 @@ import { gsap } from './scroll';
 const formatNumber = new Intl.NumberFormat('en-US');
 
 export function AnimatedMetric({ value }: { value: string }) {
-  const { reduced } = useMotionPreferences();
+  const { reduced, desktop } = useMotionPreferences();
   const display = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
@@ -26,7 +26,7 @@ export function AnimatedMetric({ value }: { value: string }) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      tween = gsap.to(counter, { value: target, duration: 1.2, ease: 'power3.out', onUpdate: render });
+      tween = gsap.to(counter, { value: target, duration: desktop ? 1.2 : 0.65, ease: 'power3.out', onUpdate: render });
     }, { threshold: 0.35 });
     observer.observe(element);
 
@@ -35,7 +35,7 @@ export function AnimatedMetric({ value }: { value: string }) {
       tween?.kill();
       element.textContent = value;
     };
-  }, [reduced, value]);
+  }, [desktop, reduced, value]);
 
   return (
     <span className="animated-metric">

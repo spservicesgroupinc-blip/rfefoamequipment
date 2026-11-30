@@ -25,7 +25,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
     <div className="compare-page">
       <header className="compare-topbar">
         <div className="page-shell compare-topbar-inner">
-          <a className="compare-brand" href="#top" onClick={onNavigateHome} aria-label="RFE Foam Equipment home">
+          <a className="compare-brand" href="/#top" aria-label="RFE Foam Equipment home">
             <BrandLogo />
           </a>
           <button className="compare-back" type="button" onClick={onNavigateHome}>
@@ -38,7 +38,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
         <section className="compare-hero">
           <div className="page-shell">
             <p className="section-kicker">{comparison.category} comparison</p>
-            <h1 className="compare-title">{comparison.title}</h1>
+            <h1 className="compare-title" id="comparison-title" tabIndex={-1}>{comparison.title}</h1>
             <p className="compare-headline">{comparison.headline}</p>
             <p className="compare-summary">{comparison.summary}</p>
 
@@ -65,7 +65,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
             <article className="compare-card compare-card--rfe">
               <p className="compare-card-tag">RFE Foam Equipment</p>
               <div className="compare-card-image">
-                <img src={rfe.image} alt={rfe.imageAlt} />
+                <img src={rfe.image} alt={rfe.imageAlt} loading="lazy" decoding="async" />
               </div>
               <h2>{rfe.name}</h2>
               <p className="compare-card-model">Model {rfe.model}</p>
@@ -82,7 +82,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
             <article className="compare-card">
               <p className="compare-card-tag">{competitor.brand}</p>
               <div className="compare-card-image">
-                <img src={competitor.image} alt={competitor.imageAlt} />
+                <img src={competitor.image} alt={competitor.imageAlt} loading="lazy" decoding="async" />
               </div>
               <h2>{competitor.name}</h2>
               <p className="compare-card-model">SKU {competitor.model}</p>

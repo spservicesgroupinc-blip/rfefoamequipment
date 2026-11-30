@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { EquipmentItem } from './data/equipment';
 import { EQUIPMENT_CATALOG } from './data/equipment';
 import { getComparison } from './data/comparisons';
@@ -26,6 +26,7 @@ export default function App() {
   const [serviceSelection, setServiceSelection] = useState<{ model: string } | null>(null);
   const [inspectedItem, setInspectedItem] = useState<EquipmentItem | null>(null);
   const [comparisonSlug, setComparisonSlug] = useState<string | null>(comparisonFromLocation);
+  const routeFocus = useRef<'comparison-title' | 'compare' | null>(null);
 
   useEffect(() => {
     const sync = () => setComparisonSlug(comparisonFromLocation());
@@ -33,14 +34,25 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync);
   }, []);
 
+  useLayoutEffect(() => {
+    const id = routeFocus.current;
+    if (!id) return;
+    routeFocus.current = null;
+    const target = document.getElementById(id);
+    if (id === 'comparison-title') window.scrollTo({ top: 0, behavior: 'instant' });
+    else target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    target?.focus({ preventScroll: true });
+  }, [comparisonSlug]);
+
   function openComparison(slug: string) {
     window.history.pushState({}, '', `/compare/${slug}`);
+    routeFocus.current = 'comparison-title';
     setComparisonSlug(slug);
-    window.scrollTo(0, 0);
   }
 
-  function closeComparison() {
-    window.history.pushState({}, '', '/');
+  function closeComparison(destination: 'compare' | 'quote-form') {
+    window.history.pushState({}, '', `/#${destination}`);
+    if (destination === 'compare') routeFocus.current = 'compare';
     setComparisonSlug(null);
   }
 
@@ -49,11 +61,10 @@ export default function App() {
     return (
       <ComparisonPage
         comparison={activeComparison}
-        onNavigateHome={closeComparison}
+        onNavigateHome={() => closeComparison('compare')}
         onRequestQuote={(option) => {
-          closeComparison();
+          closeComparison('quote-form');
           setQuoteSelection({ option });
-          requestAnimationFrame(() => document.getElementById('quote-form')?.scrollIntoView());
         }}
       />
     );

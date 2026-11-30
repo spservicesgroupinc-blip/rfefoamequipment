@@ -29,6 +29,7 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
   const [honeypot, setHoneypot] = useState('');
   const { form, reference, isPrepared, deliveryStatus, emailSent, deliveryError } = draft;
   const hasEndpoint = Boolean(getAppsScriptUrl());
+  const comparisonOption = selection?.option;
 
   useLayoutEffect(() => {
     if (!selection) return;
@@ -181,6 +182,9 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
                   <select {...attributes} name="equipment" value={form.equipment}
                     onChange={(event) => updateField('equipment', event.target.value)}>
                     {QUOTE_EQUIPMENT_OPTIONS.map((option) => <option key={option}>{option}</option>)}
+                    {comparisonOption && !QUOTE_EQUIPMENT_OPTIONS.some((option) => option === comparisonOption) && (
+                      <option>{comparisonOption}</option>
+                    )}
                   </select>
                 )}
               </RequestField>

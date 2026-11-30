@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { MagneticLink, SelectionIndicator } from '../motion/PointerEffects';
+import { useMediaQuery } from '../motion/SiteMotion';
 import { BrandLogo } from './BrandLogo';
 
 const navigation = [
@@ -51,6 +52,7 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const compact = useMediaQuery('(max-width: 54rem)');
   const header = useRef<HTMLElement>(null);
   const active = useActiveNavigation(header);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -58,8 +60,19 @@ export function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    if (menuOpen) firstMenuLink.current?.focus();
-  }, [menuOpen]);
+    if (!menuOpen) return;
+    if (!compact) {
+      setMenuOpen(false);
+      return;
+    }
+
+    firstMenuLink.current?.focus({ preventScroll: true });
+    function dismissOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false);
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    return () => document.removeEventListener('pointerdown', dismissOutside);
+  }, [compact, menuOpen]);
 
   return (
     <header
@@ -80,7 +93,7 @@ export function Header() {
           <BrandLogo />
         </a>
 
-        <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={menuOpen}>
+        <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
           {navigation.map(({ href, label }, index) => (
             <a key={href} href={href} ref={index === 0 ? firstMenuLink : undefined} onClick={closeMenu}
               aria-current={active === href ? 'location' : undefined}>
@@ -103,7 +116,8 @@ export function Header() {
             onClick={() => setMenuOpen(!menuOpen)}
             ref={menuButton}
           >
-            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            <Menu className="menu-icon-open" size={22} aria-hidden="true" />
+            <X className="menu-icon-close" size={22} aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -526,6 +526,81 @@
   }
 }
 
+@media (max-width: 48rem) {
+  .service-options {
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .service-option,
+  .service-option:hover,
+  .service-option[aria-pressed="true"] {
+    border-color: transparent;
+    border-radius: var(--radius-control);
+    background: transparent;
+  }
+
+  .service-option {
+    gap: 0.75rem;
+    padding: 0.875rem 0.625rem;
+    touch-action: manipulation;
+  }
+
+  .service-option:active { opacity: 0.76; }
+  .service-selection-indicator { box-shadow: none; }
+
+  .service-option-icon {
+    border: 0;
+    border-radius: 50%;
+  }
+
+  .service-option-content strong { font-size: 1rem; }
+  .service-option-description { font-size: 0.9375rem; }
+
+  .service-option-time {
+    margin-top: 0.125rem;
+    font: 650 0.75rem / 1.4 var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .quote-request-section::before { content: none; }
+
+  .request-panel,
+  .quote-request-section .request-panel {
+    padding: clamp(1rem, 4.6vw, 1.5rem);
+    border-color: transparent;
+    border-radius: var(--radius-panel);
+    box-shadow: none;
+  }
+
+  .request-panel-heading {
+    padding-bottom: 0;
+    border: 0;
+  }
+
+  .request-panel-heading h3 {
+    font: 700 clamp(1.35rem, 5.5vw, 1.875rem) / 1.16 var(--font-sans);
+    letter-spacing: -0.035em;
+    text-transform: none;
+  }
+
+  .request-field :is(input, select, textarea),
+  .request-urgency-options label,
+  .request-summary-details,
+  .service-history {
+    border-radius: var(--radius-control);
+  }
+
+  .request-field :is(input, select, textarea) { min-height: 3rem; }
+  .request-summary-icon { border-radius: 50%; }
+
+  .request-summary-heading h4 {
+    font: 700 1.25rem / 1.2 var(--font-sans);
+    text-transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .service-option,
   .service-option-arrow {
