@@ -12,8 +12,8 @@ export function DurabilitySection() {
             Keep your rig <span>running.</span>
           </h2>
           <p className="section-intro">
-            A breakdown costs crew time. Keep your rig ready with equipment you can service, OEM wear parts on the
-            shelf, and a shop that knows which part fits.
+            A breakdown costs crew time. Get spray foam equipment you can service, parts from the shop
+            that knows which ones fit, and repair help when you need it.
           </p>
         </div>
 

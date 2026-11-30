@@ -176,6 +176,8 @@
 }
 
 @media (max-width: 48rem) {
+  .durability-heading .section-title span { color: inherit; }
+
   .durability-visual { margin: 0; }
   .durability-visual::before { content: none; }
 

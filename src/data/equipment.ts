@@ -166,10 +166,10 @@ export const SERVICE_CAPABILITIES: ServiceCapability[] = [
 export const DURABILITY_PILLARS: DurabilityPillar[] = [
   {
     number: '01.',
-    title: 'Serviceable Hydraulic Design',
-    metric: '3,000 PSI Max Working Pressure',
+    title: 'Equipment You Can Service',
+    metric: 'Built for Daily Use',
     detail:
-      'Oversized hydraulic manifolds and heavy-duty steel frames absorb trailer vibration, rough terrain, and 10-hour commercial pours.',
+      'Heavy-duty frames and accessible components are built for trailer vibration, rough jobsites, and long days spraying foam.',
     guarantee: 'Every machine is wet-tested under full thermal load before leaving our shop floor.',
   },
   {
@@ -185,7 +185,7 @@ export const DURABILITY_PILLARS: DurabilityPillar[] = [
     title: 'Technicians Who Know Spray Rigs',
     metric: '24-Hour Bench Priority',
     detail:
-      'Our service bay repairs RFE and major hydraulic rigs every day. Bring your trailer in or send pumps and guns for rapid turnaround.',
+      'Our service bay repairs RFE and major-brand spray foam rigs. Bring your trailer in or send in your pumps and guns for repair.',
     guarantee: 'Clear upfront repair estimates before a single wrench turns.',
   },
 ];

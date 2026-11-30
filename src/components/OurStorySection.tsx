@@ -8,18 +8,18 @@ import './OurStorySection.css';
 
 const shopBenefits = [
   {
-    title: 'Protect your margin',
-    description: 'Get a direct quote for the equipment, hose, and parts your crew needs so you can plan the cost up front.',
+    title: 'Know the price up front',
+    description: 'Get a price straight from the shop and compare the cost before you commit your crew’s money.',
     icon: Tag,
   },
   {
-    title: 'Work with the shop',
-    description: 'Get help choosing equipment, matching parts by model, and troubleshooting from people who work on spray rigs.',
+    title: 'Talk to a technician',
+    description: 'Get help choosing equipment, matching parts, or diagnosing a problem from people who work on spray rigs.',
     icon: MessagesSquare,
   },
   {
-    title: 'Get support after the sale',
-    description: 'We stock OEM wear parts and handle proportioner calibrations, gun rebuilds, and transfer pump repairs.',
+    title: 'Get parts and repairs direct',
+    description: 'Get stocked wear parts and send your equipment to the same shop for repairs or rebuilds.',
     icon: Wrench,
   },
 ];
@@ -111,16 +111,14 @@ export function OurStorySection({ equipment }: { equipment: EquipmentItem }) {
         <div className="story-layout">
           <div className="story-copy">
             <p className="section-kicker">Our story</p>
-            <h2 id="story-title" className="section-title">Our name is on the rig.</h2>
+            <h2 id="story-title" className="section-title">Built for independent contractors.</h2>
             <p className="section-intro">
-              A parked rig still costs you. Payroll, material bills, and the next job don’t pause while
-              you wait for a part. We built RFE for independent spray foam contractors who have to make
-              every equipment dollar work.
+              When a handful of big brands set the terms, independent spray foam insulation contractors get
+              fewer choices about what they pay, where they buy parts, and who can help when a rig goes down.
             </p>
             <p className="section-intro">
-              We sell commercial hydraulic equipment under the RFE name, directly from our family-owned
-              shop. We help you choose a setup and stick around for the parts, repairs, and questions
-              that come after the sale.
+              RFE gives you another way to buy. Deal directly with our family-owned shop for straightforward
+              pricing, help choosing equipment, and people who can keep it running after the sale.
             </p>
           </div>
 

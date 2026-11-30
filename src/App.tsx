@@ -26,7 +26,7 @@ export default function App() {
   const [serviceSelection, setServiceSelection] = useState<{ model: string } | null>(null);
   const [inspectedItem, setInspectedItem] = useState<EquipmentItem | null>(null);
   const [comparisonSlug, setComparisonSlug] = useState<string | null>(comparisonFromLocation);
-  const routeFocus = useRef<'comparison-title' | 'compare' | null>(null);
+  const routeFocus = useRef<'comparison-title' | 'compare' | 'quote-form' | null>(null);
 
   useEffect(() => {
     const sync = () => setComparisonSlug(comparisonFromLocation());
@@ -52,7 +52,7 @@ export default function App() {
 
   function closeComparison(destination: 'compare' | 'quote-form') {
     window.history.pushState({}, '', `/#${destination}`);
-    if (destination === 'compare') routeFocus.current = 'compare';
+    routeFocus.current = destination;
     setComparisonSlug(null);
   }
 

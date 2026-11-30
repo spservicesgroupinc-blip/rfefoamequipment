@@ -122,11 +122,11 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
     <section className="quote-request-section section-space" aria-labelledby="quote-section-title">
       <div className="page-shell request-layout">
         <div className="request-intro">
-          <p className="section-kicker">Direct equipment sales</p>
-          <h2 id="quote-section-title" className="section-title">Price your next setup.</h2>
+          <p className="section-kicker">Direct shop pricing</p>
+          <h2 id="quote-section-title" className="section-title">Talk to the shop.</h2>
           <p className="section-intro">
-            Replacing a gun or adding a second rig? Tell us what your crew runs and what you need next.
-            Include hose length and voltage if you know them.
+            Tell us what your crew runs and what you need next. We’ll help you choose the right spray foam
+            equipment and quote it directly. Include hose length and voltage if you know them.
           </p>
           <p className="quote-sales-note">Commercial financing is available.</p>
         </div>

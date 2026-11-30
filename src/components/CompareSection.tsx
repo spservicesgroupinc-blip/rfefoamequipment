@@ -11,10 +11,10 @@ export function CompareSection({ onOpenComparison }: CompareSectionProps) {
     <section className="compare-section section-space" id="compare" aria-labelledby="compare-heading" tabIndex={-1}>
       <div className="page-shell">
         <p className="section-kicker">Side by side</p>
-        <h2 className="section-title" id="compare-heading">RFE vs the big brands</h2>
+        <h2 className="section-title" id="compare-heading">Compare prices with the big brands.</h2>
         <p className="section-intro">
-          Same class of machine, gun and hose — priced against the Graco and Carlisle listings
-          contractors actually buy from. Every figure links back to the source.
+          See how RFE shop pricing stacks up against published Graco and Carlisle listings for comparable
+          spray foam machines, guns, and hose. Check the specs and follow the listings to the source.
         </p>
 
         <div className="compare-grid">

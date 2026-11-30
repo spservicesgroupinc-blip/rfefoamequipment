@@ -1,6 +1,6 @@
 {
   "name": "RFE Foam Equipment",
-  "description": "Buy commercial hydraulic proportioners, spray guns, and transfer pumps direct from family-owned RFE. Get stocked OEM parts and hands-on rig repair.",
+  "description": "Buy spray foam equipment direct from family-owned RFE. Get straightforward pricing, stocked parts, and repair support from the shop.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

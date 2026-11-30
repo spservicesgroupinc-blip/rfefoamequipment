@@ -15,9 +15,10 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
   const { rfe, competitor } = comparison;
 
   useEffect(() => {
+    const previousTitle = document.title;
     document.title = `${comparison.title} | RFE Foam Equipment`;
     return () => {
-      document.title = 'RFE Foam Equipment | Commercial Spray Foam Sales & Repair';
+      document.title = previousTitle;
     };
   }, [comparison.title]);
 

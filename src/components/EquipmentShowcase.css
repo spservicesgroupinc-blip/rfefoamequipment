@@ -398,12 +398,6 @@
 }
 
 @media (max-width: 45.999rem) {
-  .equipment-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: .875rem;
-  }
-
   .equipment-dialog__body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -416,15 +410,6 @@
 }
 
 @media (max-width: 36rem) {
-  .equipment-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .equipment-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .equipment-dialog__actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -449,7 +434,6 @@
   .equipment-heading .section-intro { max-width: 36rem; }
 
   .equipment-filters {
-    display: flex;
     gap: 0.5rem;
     margin-block: 1.5rem;
   }

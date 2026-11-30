@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { EQUIPMENT_CATALOG, type EquipmentCategory, type EquipmentItem } from '../data/equipment';
+import { AnimatedMetric } from '../motion/AnimatedMetric';
 import { MagneticButton, SelectionIndicator, TiltCard } from '../motion/PointerEffects';
 import { filterEquipment } from '../utils/rfeLogic';
 import { ResilientImage } from './ResilientImage';
@@ -28,10 +29,10 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
         <div className="equipment-heading">
           <div>
             <p className="section-kicker">Equipment lineup</p>
-            <h2 id="equipment-title" className="section-title">Equip your rig.</h2>
+            <h2 id="equipment-title" className="section-title">Spray foam equipment, direct.</h2>
           </div>
           <p className="section-intro">
-            Compare proportioners, spray guns, and transfer pumps. Request direct pricing for a replacement or a complete rig.
+            Get shop-direct pricing on the spray foam equipment your crew needs, from a replacement gun to a complete rig.
           </p>
         </div>
 
@@ -76,7 +77,7 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
                   {item.specs.slice(0, 2).map(({ label, value }) => (
                     <div key={label}>
                       <dt>{label}</dt>
-                      <dd>{value}</dd>
+                      <dd>{item.featured ? <AnimatedMetric value={value} /> : value}</dd>
                     </div>
                   ))}
                 </dl>
