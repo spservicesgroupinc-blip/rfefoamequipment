@@ -1,0 +1,8 @@
+{
+  "name": "RFE Foam Equipment",
+  "description": "Industrial spray foam proportioners, air-purge spray guns, transfer pumps, and rapid field repair service from RFE Foam Equipment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
