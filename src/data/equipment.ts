@@ -13,8 +13,6 @@ export interface EquipmentItem {
   categoryLabel: string;
   image: string;
   imageAlt: string;
-  stageBgClass: string;
-  imageFitClass: string;
   featured?: boolean;
   summary: string;
   hoverHighlight: string;
@@ -41,8 +39,6 @@ export interface DurabilityPillar {
 
 export const BRAND_ASSETS = {
   logoBanner: '/assets/aistudio/Gemini_Generated_Image_a3tfyqa3tfyqa3tf_f912190e.jpg',
-  jobsitePoster: '/assets/aistudio/rfeadd_6a697f27.jpg',
-  rh500Hero: '/assets/aistudio/rh500_9e7f2b98.jpg',
 };
 
 export const QUOTE_EQUIPMENT_OPTIONS = [
@@ -69,16 +65,14 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     categoryLabel: 'Hydraulic Proportioner',
     image: '/assets/aistudio/rh500_9e7f2b98.jpg',
     imageAlt: 'RFE RH500 Hydraulic Machine proportioner with digital control panel and dual pressure gauges',
-    stageBgClass: 'bg-[#0E0B08]',
-    imageFitClass: 'object-contain object-center',
     featured: true,
     summary:
       'High-output hydraulic proportioner with industrial touchscreen controls, dual mechanical pressure gauges, and rapid-access horizontal pumps built for daily commercial spraying.',
     hoverHighlight: 'Continuous 3,000 PSI hydraulic drive engineered for zero pressure drop across long hose runs.',
     specs: [
       { label: 'Max Working Pressure', value: '3,000 PSI' },
-      { label: 'Max Output Flow', value: '45 lb / min' },
-      { label: 'Heated Hose Length', value: 'Up to 310 ft' },
+      { label: 'Max Output Flow', value: '45 lb/min' },
+      { label: 'Max Heated Hose', value: '310 ft' },
       { label: 'Drive Architecture', value: 'Hydraulic 1:1' },
     ],
     durabilityPoints: [
@@ -96,8 +90,6 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     categoryLabel: 'Air-Purge Spray Gun',
     image: '/assets/aistudio/branded_gun_0a67063b.png',
     imageAlt: 'RFE Foam Equipment black air-purge spray gun with stainless steel trigger and shutoff manifold',
-    stageBgClass: 'bg-[#F0F0F0]',
-    imageFitClass: 'object-contain p-2',
     summary:
       'Ergonomic air-purge spray gun machined from hard-anodized billet aluminum with a stainless steel trigger and quick-shutoff manifold for crisp pattern control.',
     hoverHighlight: 'Zero-solvent air-purge clearing minimizes tip buildup and speeds up jobsite turnarounds.',
@@ -122,8 +114,6 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     categoryLabel: 'Pneumatic Transfer Pump',
     image: '/assets/aistudio/transfer-pump_3d6572b1.jpg',
     imageAlt: 'RFE Foam Equipment blue pneumatic transfer pump with stainless steel tie rods and regulator valve',
-    stageBgClass: 'bg-white',
-    imageFitClass: 'object-contain p-6',
     summary:
       'Corrosion-resistant 2:1 pneumatic drum transfer pump delivering steady, pulsation-free A and B chemical feed even in cold jobsite conditions.',
     hoverHighlight: 'Heavy stainless tie-rods and high-flow air motor keep high-viscosity drums feeding smoothly.',

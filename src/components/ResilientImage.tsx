@@ -6,9 +6,10 @@ interface ResilientImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  loading?: 'eager' | 'lazy';
 }
 
-export function ResilientImage({ src, alt, className = '', fallbackTitle }: ResilientImageProps) {
+export function ResilientImage({ src, alt, className = '', fallbackTitle, loading }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -16,12 +17,10 @@ export function ResilientImage({ src, alt, className = '', fallbackTitle }: Resi
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 bg-neutral-900 text-neutral-300 p-6 text-center ${className}`}
+        className={`image-fallback ${className}`}
       >
-        <Wrench className="w-7 h-7 text-[#E5B43B]" aria-hidden="true" />
-        <span className="font-display font-bold text-lg tracking-wide uppercase">
-          {fallbackTitle || 'RFE Foam Equipment'}
-        </span>
+        <Wrench size={26} aria-hidden="true" />
+        <span>{fallbackTitle || 'RFE Foam Equipment'}</span>
       </div>
     );
   }
@@ -30,6 +29,8 @@ export function ResilientImage({ src, alt, className = '', fallbackTitle }: Resi
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

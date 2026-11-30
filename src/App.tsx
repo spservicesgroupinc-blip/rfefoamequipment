@@ -1,99 +1,52 @@
-import { useRef, useState } from 'react';
-import { EQUIPMENT_CATALOG, EquipmentItem, QUOTE_EQUIPMENT_OPTIONS } from './data/equipment';
+import { useState } from 'react';
+import type { EquipmentItem } from './data/equipment';
+import { EQUIPMENT_CATALOG } from './data/equipment';
 import { Header } from './components/Header';
-import { HeroSection, SubmittedQuote } from './components/HeroSection';
+import { HeroSection } from './components/HeroSection';
 import { EquipmentShowcase } from './components/EquipmentShowcase';
 import { DurabilitySection } from './components/DurabilitySection';
-import { ServiceRequestSection, SubmittedServiceTicket } from './components/ServiceRequestSection';
+import { ServiceRequestSection } from './components/ServiceRequestSection';
+import { QuoteRequestSection } from './components/QuoteRequestSection';
 import { EquipmentSpecModal } from './components/EquipmentSpecModal';
 import { Footer } from './components/Footer';
 
+const featuredEquipment = EQUIPMENT_CATALOG.find((item) => item.featured) ?? EQUIPMENT_CATALOG[0];
+
 export default function App() {
-  const [selectedQuoteEquipment, setSelectedQuoteEquipment] = useState<string>(QUOTE_EQUIPMENT_OPTIONS[0]);
-  const [quoteSelectionNotice, setQuoteSelectionNotice] = useState<string | null>(null);
+  const [quoteSelection, setQuoteSelection] = useState<{ option: string } | null>(null);
+  const [serviceSelection, setServiceSelection] = useState<{ model: string } | null>(null);
   const [inspectedItem, setInspectedItem] = useState<EquipmentItem | null>(null);
-  const [prefilledServiceModel, setPrefilledServiceModel] = useState<string>('');
-  const [submittedQuotes, setSubmittedQuotes] = useState<SubmittedQuote[]>([]);
-  const [submittedTickets, setSubmittedTickets] = useState<SubmittedServiceTicket[]>([]);
 
-  const quoteNameInputRef = useRef<HTMLInputElement | null>(null);
-  const serviceNameInputRef = useRef<HTMLInputElement | null>(null);
-
-  const scrollToQuoteForm = () => {
-    const el = document.getElementById('quote-form');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.setTimeout(() => {
-      quoteNameInputRef.current?.focus();
-    }, 350);
-  };
-
-  const scrollToServiceForm = () => {
-    const el = document.getElementById('service-form');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.setTimeout(() => {
-      serviceNameInputRef.current?.focus();
-    }, 350);
-  };
-
-  const handleSelectEquipmentForQuote = (item: EquipmentItem) => {
-    setSelectedQuoteEquipment(item.quoteOption);
-    setQuoteSelectionNotice(`Selected ${item.name} (${item.modelCode}) for your quote.`);
+  function quoteEquipment(item: EquipmentItem) {
     setInspectedItem(null);
-    scrollToQuoteForm();
-  };
+    setQuoteSelection({ option: item.quoteOption });
+  }
 
-  const handleBookServiceForModel = (item: EquipmentItem) => {
-    setPrefilledServiceModel(`${item.name} (${item.modelCode})`);
+  function serviceEquipment(item: EquipmentItem) {
     setInspectedItem(null);
-    scrollToServiceForm();
-  };
-
-  const handleInspectRh500 = () => {
-    const rh500 = EQUIPMENT_CATALOG.find((item) => item.id === 'rh500') ?? EQUIPMENT_CATALOG[0];
-    setInspectedItem(rh500);
-  };
+    setServiceSelection({ model: `${item.name} (${item.modelCode})` });
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0C0E] text-white">
-      <Header onQuoteClick={scrollToQuoteForm} />
-
-      <main className="flex-1">
-        <HeroSection
-          selectedEquipment={selectedQuoteEquipment}
-          selectionNotice={quoteSelectionNotice}
-          onInspectRh500={handleInspectRh500}
-          onQuoteSubmitted={(quote) => {
-            setSubmittedQuotes((prev) => [quote, ...prev]);
-            setQuoteSelectionNotice(null);
-          }}
-          quoteSequence={submittedQuotes.length + 1}
-          nameInputRef={quoteNameInputRef}
-        />
-
-        <EquipmentShowcase
-          onSelectForQuote={handleSelectEquipmentForQuote}
-          onInspectSpecs={(item) => setInspectedItem(item)}
-        />
-
-        <DurabilitySection onBookServiceClick={scrollToServiceForm} />
-
-        <ServiceRequestSection
-          prefilledModel={prefilledServiceModel}
-          serviceSequence={submittedTickets.length + 1}
-          onServiceSubmitted={(ticket) => setSubmittedTickets((prev) => [ticket, ...prev])}
-          submittedTickets={submittedTickets}
-          serviceNameInputRef={serviceNameInputRef}
-        />
+    <div id="top">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header />
+      <main id="main-content" tabIndex={-1}>
+        <HeroSection equipment={featuredEquipment} onInspect={() => setInspectedItem(featuredEquipment)} />
+        <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
+        <DurabilitySection />
+        <ServiceRequestSection selection={serviceSelection} />
+        <QuoteRequestSection selection={quoteSelection} />
       </main>
-
       <Footer />
-
-      <EquipmentSpecModal
-        item={inspectedItem}
-        onClose={() => setInspectedItem(null)}
-        onQuoteItem={handleSelectEquipmentForQuote}
-        onServiceItem={handleBookServiceForModel}
-      />
+      {inspectedItem && (
+        <EquipmentSpecModal
+          item={inspectedItem}
+          onClose={() => setInspectedItem(null)}
+          onQuoteItem={quoteEquipment}
+          onServiceItem={serviceEquipment}
+        />
+      )}
     </div>
   );
 }
