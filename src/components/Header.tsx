@@ -53,7 +53,7 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
 
 export function Header({ insights = false }: { insights?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const compact = useMediaQuery('(max-width: 60rem)');
+  const compact = useMediaQuery('(max-width: 64rem)');
   const header = useRef<HTMLElement>(null);
   const active = useActiveNavigation(header);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -110,7 +110,10 @@ export function Header({ insights = false }: { insights?: boolean }) {
               {active === href && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
             </a>
           ))}
-          <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={insights ? 'location' : undefined}>Insights</a>
+          <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={insights ? 'location' : undefined}>
+            Insights
+            {insights && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
+          </a>
         </nav>
 
         <div className="header-actions">
@@ -126,8 +129,11 @@ export function Header({ insights = false }: { insights?: boolean }) {
             onClick={() => setMenuOpen(!menuOpen)}
             ref={menuButton}
           >
-            <Menu className="menu-icon-open" size={22} aria-hidden="true" />
-            <X className="menu-icon-close" size={22} aria-hidden="true" />
+            <span className="menu-toggle-icons" aria-hidden="true">
+              <Menu className="menu-icon-open" size={18} />
+              <X className="menu-icon-close" size={18} />
+            </span>
+            <span className="menu-toggle-label" aria-hidden="true">{menuOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </div>
