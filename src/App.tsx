@@ -52,8 +52,16 @@ export default function App() {
     if (!id) return;
     routeFocus.current = null;
     const target = document.getElementById(id);
+    if (id.startsWith('compare-link-')) {
+      // Restore the card after the browser handles the returning hash and scroll position.
+      const frame = requestAnimationFrame(() => {
+        target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+        target?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
     if (id === 'comparison-title') window.scrollTo({ top: 0, behavior: 'instant' });
-    else target?.scrollIntoView({ block: id.startsWith('compare-link-') ? 'center' : 'start', behavior: 'instant' });
+    else target?.scrollIntoView({ block: 'start', behavior: 'instant' });
     target?.focus({ preventScroll: true });
   }, [comparisonSlug]);
 

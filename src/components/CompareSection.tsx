@@ -11,30 +11,40 @@ export function CompareSection({ onOpenComparison }: CompareSectionProps) {
     <section className="compare-section section-space" id="compare" aria-labelledby="compare-heading" tabIndex={-1}>
       <div className="page-shell">
         <h2 className="section-title" id="compare-heading">Compare prices with the big brands.</h2>
-        <p className="section-intro">
-          See prices and specs from RFE, Graco, and Carlisle.
-        </p>
+        <p className="section-intro">Compare upfront equipment prices.</p>
 
         <div className="compare-grid">
           {COMPARISONS.map((item) => (
             <article className="compare-tile" key={item.slug}>
-              <div className="compare-tile-images">
-                <figure>
-                  <img src={item.rfe.image} alt={item.rfe.imageAlt} loading="lazy" decoding="async" />
-                  <figcaption>RFE</figcaption>
-                </figure>
-                <figure>
-                  <img src={item.competitor.image} alt={item.competitor.imageAlt} loading="lazy" decoding="async" />
-                  <figcaption>{item.competitor.brand}</figcaption>
-                </figure>
-              </div>
-              <p className="compare-tile-category">{item.category}</p>
               <h3>{item.title}</h3>
-              <p className="compare-tile-prices">
-                <strong>{formatPrice(item.rfe.price)}</strong>
-                <s>{formatPrice(item.competitor.price)}</s>
-              </p>
-              <p className="compare-tile-save">Save {formatPrice(item.savings)} · {item.savingsPercent}% less</p>
+              <div className="compare-tile-costs">
+                <div className="compare-tile-products">
+                  <figure>
+                    {item.rfe.image ? (
+                      <img src={item.rfe.image} alt={item.rfe.imageAlt ?? ''} loading="lazy" decoding="async" />
+                    ) : (
+                      <div className="compare-tile-model">{item.rfe.model}</div>
+                    )}
+                    <figcaption>
+                      <span>RFE price</span>
+                      <strong>{formatPrice(item.rfe.price)}</strong>
+                      {item.priceBasis && <span>{item.priceBasis}</span>}
+                    </figcaption>
+                  </figure>
+                  <figure>
+                    <img src={item.competitor.image} alt={item.competitor.imageAlt} loading="lazy" decoding="async" />
+                    <figcaption>
+                      <span>{item.competitor.brand} listed price</span>
+                      <strong>{formatPrice(item.competitor.price)}</strong>
+                      {item.priceBasis && <span>{item.priceBasis}</span>}
+                    </figcaption>
+                  </figure>
+                </div>
+                <p className="compare-tile-difference">
+                  <span>Price difference</span>
+                  <strong>{formatPrice(item.savings)} less with RFE</strong>
+                </p>
+              </div>
               <button
                 className="button button--dark"
                 id={`compare-link-${item.slug}`}

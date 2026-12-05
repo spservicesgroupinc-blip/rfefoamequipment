@@ -13,88 +13,87 @@
 .compare-tile {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 0.9rem;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
   background: #fff;
 }
 
-.compare-tile-images {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.compare-tile-images figure {
-  display: grid;
-  grid-template-rows: 8.5rem auto;
-  margin: 0;
-  border-radius: 0.35rem;
-  background: #f7f4ef;
-  overflow: hidden;
-}
-
-.compare-tile-images img {
-  width: 100%;
-  height: 8.5rem;
-  object-fit: contain;
-  padding: 0.4rem;
-}
-
-.compare-tile-images figcaption {
-  padding: 0.3rem 0.5rem;
-  color: #f8f3ec;
-  background: #161311;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.compare-tile-category {
-  margin: 0.9rem 0 0.25rem;
-  color: var(--brand-red);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .compare-tile h3 {
-  margin: 0;
-  font: 700 1.25rem / 1.15 var(--font-display);
+  margin: 0 0 0.75rem;
+  font: 700 1.25rem / 1.2 var(--font-display);
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
-.compare-tile-prices {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin: 0.6rem 0 0;
+.compare-tile-costs {
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: #fffdf9;
 }
 
-.compare-tile-prices strong {
-  font: 800 1.5rem / 1 var(--font-display);
+.compare-tile-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.compare-tile-prices s {
+.compare-tile-products figure { margin: 0; }
+.compare-tile-products figure + figure { border-inline-start: 1px solid var(--line); }
+
+.compare-tile-products img,
+.compare-tile-model {
+  width: 100%;
+  height: 7rem;
+  padding: 0.5rem;
+  background: #f7f4ef;
+}
+
+.compare-tile-products img {
+  display: block;
+  object-fit: contain;
+}
+
+.compare-tile-model {
+  display: grid;
+  place-items: center;
   color: var(--muted);
-  font-size: 0.95rem;
+  font: 650 0.875rem / 1.35 var(--font-sans);
+  text-align: center;
 }
 
-.compare-tile-save {
-  margin: 0.3rem 0 0.9rem;
-  color: #8d1218;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.compare-tile-products figcaption {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--muted);
+  font: 650 0.8125rem / 1.35 var(--font-sans);
 }
+
+.compare-tile-products strong {
+  color: var(--ink);
+  font: 750 clamp(1.25rem, 5.5vw, 1.6rem) / 1.15 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+.compare-tile-difference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--line);
+  background: #f4ece1;
+  color: var(--ink);
+  font: 650 0.8125rem / 1.35 var(--font-sans);
+}
+
+.compare-tile-difference strong { color: #8d1218; }
 
 .compare-tile .button {
   margin-top: auto;
@@ -106,76 +105,33 @@
   .compare-grid { margin-top: 1rem; }
 
   .compare-tile {
-    min-width: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
     background: transparent;
   }
 
-  .compare-tile-images {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: hidden;
-    border-radius: var(--radius-panel);
-    background: #fffdf9;
-  }
-
-  .compare-tile-images figure {
-    grid-template-rows: auto auto;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .compare-tile-images img {
-    height: clamp(5.5rem, 26vw, 8rem);
-    padding: 0.625rem;
-  }
-
-  .compare-tile-images figcaption {
-    padding: 0 0.5rem 0.75rem;
-    color: var(--muted);
-    background: transparent;
-    font: 650 0.75rem / 1.35 var(--font-sans);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .compare-tile-category,
-  .compare-tile-save {
-    color: #922421;
-    font: 650 0.8125rem / 1.4 var(--font-sans);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
   .compare-tile h3 {
+    margin-bottom: 0.5rem;
     font: 700 1.25rem / 1.2 var(--font-sans);
     letter-spacing: -0.035em;
     text-transform: none;
-    text-wrap: balance;
   }
 
-  .compare-tile-prices {
-    flex-wrap: wrap;
-    gap: 0.35rem 0.625rem;
+  .compare-tile-products img,
+  .compare-tile-model {
+    height: clamp(4.25rem, 20vw, 6.5rem);
   }
-
-  .compare-tile-prices strong {
-    font: 700 1.25rem / 1.2 var(--font-sans);
-    letter-spacing: -0.035em;
-  }
-
-  .compare-tile .button { margin-top: 0.125rem; }
 }
 
 @media (max-width: 42rem) {
   .compare-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 
   .compare-tile + .compare-tile {
-    padding-top: 1.75rem;
+    padding-top: 1.5rem;
     border-top: 1px solid var(--line);
   }
 }

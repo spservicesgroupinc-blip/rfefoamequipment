@@ -14,12 +14,13 @@ export interface Comparison {
   title: string;
   headline: string;
   summary: string;
+  priceBasis?: string;
   rfe: {
     name: string;
     model: string;
     price: number;
-    image: string;
-    imageAlt: string;
+    image?: string;
+    imageAlt?: string;
   };
   competitor: {
     name: string;
@@ -54,8 +55,6 @@ export const COMPARISONS: Comparison[] = [
       name: 'RFE Air Machine',
       model: 'RFE-AIR',
       price: 7500,
-      image: '/assets/compare/rfe-rh500.jpg',
-      imageAlt: 'RFE Foam Equipment air-driven spray foam proportioner with control panel and pressure gauges',
     },
     competitor: {
       name: 'Graco A-25 With Data Trak & Wheels',
@@ -241,14 +240,13 @@ export const COMPARISONS: Comparison[] = [
     category: 'Hose',
     title: 'RFE 100 ft Heated Hose vs Graco Xcelerator',
     headline: '$1,950 a hundred feet. Not $9,560.',
+    priceBasis: 'per 100 ft',
     summary:
       'Graco’s Xcelerator 100 ft internal heated hose is a premium whip: independent A and B heat, RTD sensor, Xtreme-Wrap. It also lists at $9,560, and it won’t run on a Reactor 1 or Reactor 2. The RFE 100 ft heated hose does the same length for $1,950.',
     rfe: {
       name: 'RFE 100 ft Heated Hose',
       model: 'RFE-HH-100',
       price: 1950,
-      image: '/assets/compare/graco-xcelerator-hose.png',
-      imageAlt: 'Coiled 100 ft internally heated spray foam hose assembly',
     },
     competitor: {
       name: 'Graco Xcelerator 100 ft Internal Heated Hose',

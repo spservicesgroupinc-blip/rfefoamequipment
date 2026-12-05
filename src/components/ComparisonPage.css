@@ -84,12 +84,6 @@
   font: 800 clamp(1.8rem, 3.4vw, 2.6rem) / 1 var(--font-display);
 }
 
-.compare-price-struck {
-  color: #8d847b;
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-}
-
 .compare-savings-callout strong {
   color: var(--brand-gold);
 }
@@ -181,8 +175,8 @@
   font: 800 2rem / 1 var(--font-display);
 }
 
-.compare-card-price--muted {
-  color: var(--muted);
+.compare-card-price span {
+  font: 650 0.875rem / 1.35 var(--font-sans);
 }
 
 .compare-card .button {
@@ -392,8 +386,6 @@
     font: 700 clamp(1.125rem, 5.2vw, 1.6rem) / 1.2 var(--font-sans);
     letter-spacing: -0.035em;
   }
-
-  .compare-price-struck { color: #b7aea4; }
 
   .compare-savings-callout {
     display: flex;

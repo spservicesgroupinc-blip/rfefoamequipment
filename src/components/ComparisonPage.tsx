@@ -40,23 +40,24 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
             <p className="section-kicker">{comparison.category} comparison</p>
             <h1 className="compare-title" id="comparison-title" tabIndex={-1}>{comparison.title}</h1>
             <p className="compare-headline">{comparison.headline}</p>
-            <p className="compare-summary">{comparison.summary}</p>
-
-            <div className="compare-savings" role="group" aria-label="Price comparison">
+            <div className="compare-savings" role="group" aria-label="Upfront equipment prices">
               <div>
                 <span>RFE price</span>
                 <strong>{formatPrice(rfe.price)}</strong>
+                {comparison.priceBasis && <span>{comparison.priceBasis}</span>}
               </div>
               <div>
-                <span>{competitor.brand} price</span>
-                <strong className="compare-price-struck">{formatPrice(competitor.price)}</strong>
+                <span>{competitor.brand} listed price</span>
+                <strong>{formatPrice(competitor.price)}</strong>
+                {comparison.priceBasis && <span>{comparison.priceBasis}</span>}
               </div>
               <div className="compare-savings-callout">
-                <span>You keep</span>
+                <span>Price difference</span>
                 <strong>{formatPrice(comparison.savings)}</strong>
-                <em>{comparison.savingsPercent}% less</em>
+                <em>less with RFE</em>
               </div>
             </div>
+            <p className="compare-summary">{comparison.summary}</p>
           </div>
         </section>
 
@@ -64,12 +65,14 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
           <div className="page-shell compare-machines-grid">
             <article className="compare-card compare-card--rfe">
               <p className="compare-card-tag">RFE Foam Equipment</p>
-              <div className="compare-card-image">
-                <img src={rfe.image} alt={rfe.imageAlt} loading="lazy" decoding="async" />
-              </div>
+              {rfe.image && (
+                <div className="compare-card-image">
+                  <img src={rfe.image} alt={rfe.imageAlt ?? ''} loading="lazy" decoding="async" />
+                </div>
+              )}
               <h2>{rfe.name}</h2>
               <p className="compare-card-model">Model {rfe.model}</p>
-              <p className="compare-card-price">{formatPrice(rfe.price)}</p>
+              <p className="compare-card-price">{formatPrice(rfe.price)}{comparison.priceBasis && <span> {comparison.priceBasis}</span>}</p>
               <button
                 className="button button--primary"
                 type="button"
@@ -86,7 +89,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
               </div>
               <h2>{competitor.name}</h2>
               <p className="compare-card-model">SKU {competitor.model}</p>
-              <p className="compare-card-price compare-card-price--muted">{formatPrice(competitor.price)}</p>
+              <p className="compare-card-price">{formatPrice(competitor.price)}{comparison.priceBasis && <span> {comparison.priceBasis}</span>}</p>
               <a className="button button--outline" href={competitor.sourceUrl} target="_blank" rel="noreferrer">
                 See listed price <ExternalLink size={15} aria-hidden="true" />
               </a>
