@@ -1,8 +1,8 @@
-import { ArrowLeft, ArrowUpRight, BadgeCheck, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUpRight, BadgeCheck, ExternalLink } from 'lucide-react';
 import { useEffect } from 'react';
 import type { Comparison } from '../data/comparisons';
 import { formatPrice } from '../data/comparisons';
-import { BrandLogo } from './BrandLogo';
+import { Header } from './Header';
 import './ComparisonPage.css';
 
 interface ComparisonPageProps {
@@ -24,20 +24,19 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
 
   return (
     <div className="compare-page">
-      <header className="compare-topbar">
-        <div className="page-shell compare-topbar-inner">
-          <a className="compare-brand" href="/#top" aria-label="RFE Foam Equipment home">
-            <BrandLogo />
-          </a>
-          <button className="compare-back" type="button" onClick={onNavigateHome}>
-            <ArrowLeft size={16} aria-hidden="true" /> All comparisons
-          </button>
-        </div>
-      </header>
-
-      <main>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header page="comparison" />
+      <main id="main-content" tabIndex={-1}>
         <section className="compare-hero">
           <div className="page-shell">
+            <div className="compare-hero-actions">
+              <button className="button button--outline-light" type="button" onClick={onNavigateHome}>
+                <ArrowLeft size={16} aria-hidden="true" /> All comparisons
+              </button>
+              <a className="button button--outline-light" href="#comparison-specs">
+                Jump to specs <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
             <p className="section-kicker">{comparison.category} comparison</p>
             <h1 className="compare-title" id="comparison-title" tabIndex={-1}>{comparison.title}</h1>
             <p className="compare-headline">{comparison.headline}</p>
@@ -95,9 +94,9 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
           </div>
         </section>
 
-        <section className="compare-specs">
+        <section className="compare-specs" aria-labelledby="comparison-specs">
           <div className="page-shell">
-            <h2 className="compare-section-title">Spec for spec</h2>
+            <h2 className="compare-section-title" id="comparison-specs" tabIndex={-1}>Spec for spec</h2>
             <div className="compare-table-wrap">
               <table className="compare-table">
                 <caption className="sr-only">

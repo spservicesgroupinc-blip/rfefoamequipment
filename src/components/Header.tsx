@@ -51,7 +51,8 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
   return active;
 }
 
-export function Header({ insights = false }: { insights?: boolean }) {
+export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'comparison' }) {
+  const onHome = page === 'home';
   const [menuOpen, setMenuOpen] = useState(false);
   const compact = useMediaQuery('(max-width: 64rem)');
   const header = useRef<HTMLElement>(null);
@@ -98,27 +99,32 @@ export function Header({ insights = false }: { insights?: boolean }) {
       }}
     >
       <div className="page-shell header-inner">
-        <a className="header-brand" href={insights ? '/#top' : '#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
+        <a className="header-brand" href={onHome ? '#top' : '/#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
           <BrandLogo />
         </a>
 
         <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
-          {navigation.map(({ href, label }, index) => (
-            <a key={href} href={insights ? `/${href}` : href} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
-              aria-current={active === href ? 'location' : undefined}>
-              {label}
-              {active === href && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
-            </a>
-          ))}
-          <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={insights ? 'location' : undefined}>
+          {navigation.map(({ href, label }, index) => {
+            const current = onHome ? active === href : page === 'comparison' && href === '#compare';
+            return (
+              <a key={href} href={onHome ? href : `/${href}`} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
+                aria-current={current ? 'location' : undefined}>
+                {label}
+                {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
+              </a>
+            );
+          })}
+          <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={page === 'insights' ? 'location' : undefined}>
             Insights
-            {insights && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
+            {page === 'insights' && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
           </a>
         </nav>
 
         <div className="header-actions">
-          <MagneticLink className="button button--primary header-quote" href={insights ? '/#quote-form' : '#quote-form'} onClick={closeMenu}>
-            Request a quote <ArrowUpRight size={16} aria-hidden="true" />
+          <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={onHome ? '#quote-form' : '/#quote-form'} onClick={closeMenu}>
+            <span className="header-quote-label">Request a quote</span>
+            <span className="header-quote-compact-label">Quote</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
           </MagneticLink>
           <button
             className="menu-toggle"

@@ -10,11 +10,9 @@ export function CompareSection({ onOpenComparison }: CompareSectionProps) {
   return (
     <section className="compare-section section-space" id="compare" aria-labelledby="compare-heading" tabIndex={-1}>
       <div className="page-shell">
-        <p className="section-kicker">Side by side</p>
         <h2 className="section-title" id="compare-heading">Compare prices with the big brands.</h2>
         <p className="section-intro">
-          See how RFE shop pricing stacks up against published Graco and Carlisle listings for comparable
-          spray foam machines, guns, and hose. Check the specs and follow the listings to the source.
+          See prices and specs from RFE, Graco, and Carlisle.
         </p>
 
         <div className="compare-grid">
@@ -37,7 +35,13 @@ export function CompareSection({ onOpenComparison }: CompareSectionProps) {
                 <s>{formatPrice(item.competitor.price)}</s>
               </p>
               <p className="compare-tile-save">Save {formatPrice(item.savings)} · {item.savingsPercent}% less</p>
-              <button className="button button--dark" type="button" onClick={() => onOpenComparison(item.slug)}>
+              <button
+                className="button button--dark"
+                id={`compare-link-${item.slug}`}
+                type="button"
+                aria-label={`Compare specs for ${item.title}`}
+                onClick={() => onOpenComparison(item.slug)}
+              >
                 Compare specs <ArrowUpRight size={16} aria-hidden="true" />
               </button>
             </article>

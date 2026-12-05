@@ -33,13 +33,19 @@ export default function App() {
   const [serviceSelection, setServiceSelection] = useState<{ model: string } | null>(null);
   const [inspectedItem, setInspectedItem] = useState<EquipmentItem | null>(null);
   const [comparisonSlug, setComparisonSlug] = useState<string | null>(comparisonFromLocation);
-  const routeFocus = useRef<'comparison-title' | 'compare' | 'quote-form' | null>(null);
+  const routeFocus = useRef<'comparison-title' | 'compare' | 'quote-form' | `compare-link-${string}` | null>(null);
 
   useEffect(() => {
-    const sync = () => setComparisonSlug(comparisonFromLocation());
+    function sync() {
+      const next = comparisonFromLocation();
+      if (comparisonSlug && !next && window.history.state?.comparisonSource === comparisonSlug) {
+        routeFocus.current = `compare-link-${comparisonSlug}`;
+      }
+      setComparisonSlug(next);
+    }
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
-  }, []);
+  }, [comparisonSlug]);
 
   useLayoutEffect(() => {
     const id = routeFocus.current;
@@ -47,11 +53,12 @@ export default function App() {
     routeFocus.current = null;
     const target = document.getElementById(id);
     if (id === 'comparison-title') window.scrollTo({ top: 0, behavior: 'instant' });
-    else target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else target?.scrollIntoView({ block: id.startsWith('compare-link-') ? 'center' : 'start', behavior: 'instant' });
     target?.focus({ preventScroll: true });
   }, [comparisonSlug]);
 
   function openComparison(slug: string) {
+    window.history.replaceState({ ...window.history.state, comparisonSource: slug }, '');
     window.history.pushState({}, '', `/compare/${slug}`);
     routeFocus.current = 'comparison-title';
     setComparisonSlug(slug);
@@ -94,7 +101,7 @@ export default function App() {
   return (
     <div id="top">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header insights={inInsights} />
+      <Header page={inInsights ? 'insights' : 'home'} />
       <main id="main-content" tabIndex={-1}>
         {inInsights ? (
           <Suspense fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
@@ -103,10 +110,10 @@ export default function App() {
         ) : (
           <>
             <HeroSection equipment={featuredEquipment} onInspect={() => setInspectedItem(featuredEquipment)} />
-            <OurStorySection equipment={featuredEquipment} />
             <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
-            <InsightsTeaser homepage />
             <CompareSection onOpenComparison={openComparison} />
+            <OurStorySection equipment={featuredEquipment} />
+            <InsightsTeaser homepage />
             <DurabilitySection />
             <ServiceRequestSection selection={serviceSelection} />
             <QuoteRequestSection selection={quoteSelection} />

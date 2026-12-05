@@ -304,7 +304,8 @@ img {
   white-space: nowrap;
 }
 
-.menu-toggle {
+.menu-toggle,
+.header-quote-compact-label {
   display: none;
 }
 
@@ -482,16 +483,13 @@ img {
 }
 
 @media (max-width: 24rem) {
+  .header-quote-label,
   .header-quote svg {
     display: none;
   }
 
-  .menu-toggle {
-    min-width: 2.75rem;
-    padding-inline: 0;
-  }
-
-  .menu-toggle-label { display: none; }
+  .header-quote-compact-label { display: inline; }
+  .header-quote { min-width: 4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

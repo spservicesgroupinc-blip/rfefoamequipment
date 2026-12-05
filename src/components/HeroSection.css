@@ -329,7 +329,7 @@
 
   .hero-body {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: clamp(2.25rem, 8vw, 4rem) 0.75rem;
+    padding-block: clamp(1.5rem, 6.5vw, 3rem) 0.75rem;
   }
 
   .hero-copy {
@@ -338,7 +338,7 @@
 
   .hero-copy h1 {
     margin-block: 0.75rem 1rem;
-    font: 700 clamp(2.3rem, 9.8vw, 4.75rem) / 1.02 var(--font-sans);
+    font: 700 clamp(2.125rem, 9.2vw, 4.25rem) / 1.02 var(--font-sans);
     letter-spacing: -0.065em;
   }
 
@@ -349,20 +349,18 @@
   }
 
   .hero-actions {
-    margin-top: 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+    max-width: 24rem;
+    margin-top: 1.125rem;
     gap: 0.5rem;
   }
 
   .hero-actions .button {
     min-height: 3rem;
-    padding-inline: clamp(0.625rem, 3vw, 1rem);
-    gap: 0.45rem;
+    padding-inline: 0.625rem;
+    gap: 0.375rem;
     font-size: clamp(0.8125rem, 3.5vw, 0.9rem);
-  }
-
-  .hero-actions .button--outline-light {
-    border-color: transparent;
-    background: transparent;
   }
 
   .hero-stage {
@@ -430,6 +428,14 @@
   .hero-spec-button:active { opacity: 0.75; }
 }
 
+@media (max-width: 24rem) {
+  .hero-actions svg { display: none; }
+}
+
+@media (max-width: 48rem) and (max-height: 30rem) and (orientation: landscape) {
+  .hero-copy h1 { font-size: 2.5rem; }
+}
+
 @media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
   .hero-word-window { clip-path: none; }
 
@@ -439,16 +445,12 @@
     animation: none;
   }
 
-  .hero-copy,
   .hero-stage {
-    animation: hero-mobile-enter 460ms var(--ease-enter) backwards;
+    animation: hero-mobile-enter 460ms var(--ease-enter) 55ms backwards;
   }
-
-  .hero-stage { animation-delay: 55ms; }
 
   .hero-intro,
   .hero-actions,
-  .hero-copy:focus-within,
   .hero-stage:focus-within {
     animation: none;
   }

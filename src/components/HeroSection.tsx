@@ -1,6 +1,6 @@
 import { Fragment, useLayoutEffect, useRef } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Check } from 'lucide-react';
 import { useInView, useSpring } from 'motion/react';
 import * as m from 'motion/react-m';
 import type { EquipmentItem } from '../data/equipment';
@@ -92,17 +92,14 @@ export function HeroSection({ equipment, onInspect }: HeroSectionProps) {
             ))}
           </h1>
           <p className="hero-intro">
-            A few giant corporations have owned this market for too long—inflating machine prices, locking you into
-            overpriced parts, and treating independent contractors like an afterthought. RFE supplies spray foam
-            equipment direct from our family-owned shop: dependable performance, honest pricing, and real technicians
-            who answer the phone.
+            Shop spray foam machines, guns, and pumps direct from our family-owned shop, with parts and repair support.
           </p>
           <div className="hero-actions">
             <MagneticLink className="button button--primary" href="#equipment">
-              Explore Equipment <ArrowDownRight size={19} aria-hidden="true" />
+              Explore equipment <ArrowDownRight size={17} aria-hidden="true" />
             </MagneticLink>
-            <MagneticLink className="button button--outline-light" href="#quote-form">
-              Talk to the Shop <ArrowRight size={17} aria-hidden="true" />
+            <MagneticLink className="button button--outline-light" href="#compare">
+              Compare prices <ArrowDownRight size={17} aria-hidden="true" />
             </MagneticLink>
           </div>
           <ul className="hero-selling-points" role="list">
