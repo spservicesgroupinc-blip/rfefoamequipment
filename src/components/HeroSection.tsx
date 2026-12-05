@@ -7,17 +7,18 @@ import type { EquipmentItem } from '../data/equipment';
 import { MagneticButton, MagneticLink, pointerOffset } from '../motion/PointerEffects';
 import { useMotionPreferences } from '../motion/SiteMotion';
 import { gsap } from '../motion/scroll';
+import { ProductSlideshow } from './ProductSlideshow';
 import './HeroSection.css';
 
 interface HeroSectionProps {
-  equipment: EquipmentItem;
-  onInspect: () => void;
+  slideshowSuspended: boolean;
+  onInspect: (product: EquipmentItem) => void;
 }
 
 const headline = 'Break the corporate stranglehold on your rig.';
 const sellingPoints = ['No Corporate Markup', 'Direct Shop Pricing', 'Direct Parts & Repair'];
 
-export function HeroSection({ equipment, onInspect }: HeroSectionProps) {
+export function HeroSection({ slideshowSuspended, onInspect }: HeroSectionProps) {
   const { desktop } = useMotionPreferences();
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section);
@@ -107,40 +108,47 @@ export function HeroSection({ equipment, onInspect }: HeroSectionProps) {
           </ul>
         </div>
 
-        <figure
+        <ProductSlideshow
+          label="Featured equipment"
           className="hero-stage"
-          onPointerMove={desktop ? tiltStage : undefined}
-          onPointerLeave={desktop ? resetStage : undefined}
-          onPointerCancel={desktop ? resetStage : undefined}
-        >
-          <div className="hero-stage-depth">
-            <m.div className="hero-scene" style={desktop ? { rotateX, rotateY } : undefined}>
-              <div className="hero-studio" aria-hidden="true" />
-              <div className="hero-orbit" aria-hidden="true" />
-              <div className="hero-floor-grid" aria-hidden="true" />
-              <div className="hero-machine">
-                <img
-                  className="hero-machine-image"
-                  src={equipment.image}
-                  alt={equipment.imageAlt}
-                  width={491}
-                  height={532}
-                  fetchPriority="high"
-                />
+          eager
+          suspended={slideshowSuspended}
+          renderStage={(slides) => (
+            <>
+              <div
+                className="hero-stage-depth"
+                onPointerMove={desktop ? tiltStage : undefined}
+                onPointerLeave={desktop ? resetStage : undefined}
+                onPointerCancel={desktop ? resetStage : undefined}
+              >
+                <m.div className="hero-scene" style={desktop ? { rotateX, rotateY } : undefined}>
+                  <div className="hero-studio" aria-hidden="true" />
+                  <div className="hero-orbit" aria-hidden="true" />
+                  <div className="hero-floor-grid" aria-hidden="true" />
+                  {slides}
+                </m.div>
               </div>
-            </m.div>
-          </div>
-          <div className="hero-stage-frame" aria-hidden="true" />
-          <figcaption className="hero-placard">
-            <div>
-              <p className="hero-placard-category">Featured equipment</p>
-              <p className="hero-placard-name">{equipment.name}</p>
-            </div>
-            <MagneticButton type="button" onClick={onInspect} className="hero-spec-button" aria-label="View specs for the RH500" aria-haspopup="dialog">
-              <span>View specs</span> <ArrowUpRight size={17} aria-hidden="true" />
-            </MagneticButton>
-          </figcaption>
-        </figure>
+              <div className="hero-stage-frame" aria-hidden="true" />
+            </>
+          )}
+          renderCaption={(product) => (
+            <figcaption className="hero-placard">
+              <div>
+                <p className="hero-placard-category">Featured equipment</p>
+                <p className="hero-placard-name">{product.name}</p>
+              </div>
+              <MagneticButton
+                type="button"
+                onClick={() => onInspect(product)}
+                className="hero-spec-button"
+                aria-label={`View specs for ${product.name}`}
+                aria-haspopup="dialog"
+              >
+                <span>View specs</span> <ArrowUpRight size={17} aria-hidden="true" />
+              </MagneticButton>
+            </figcaption>
+          )}
+        />
       </div>
     </section>
   );

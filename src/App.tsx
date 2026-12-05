@@ -16,7 +16,6 @@ import { ComparisonPage } from './components/ComparisonPage';
 import { Footer } from './components/Footer';
 import { InsightsTeaser } from './components/InsightsTeaser';
 
-const featuredEquipment = EQUIPMENT_CATALOG.find((item) => item.featured) ?? EQUIPMENT_CATALOG[0];
 const InsightsPage = lazy(() => import('./components/Insights'));
 
 function comparisonFromLocation(): string | null {
@@ -117,10 +116,10 @@ export default function App() {
           </Suspense>
         ) : (
           <>
-            <HeroSection equipment={featuredEquipment} onInspect={() => setInspectedItem(featuredEquipment)} />
+            <HeroSection slideshowSuspended={inspectedItem !== null} onInspect={setInspectedItem} />
             <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
             <CompareSection onOpenComparison={openComparison} />
-            <OurStorySection equipment={featuredEquipment} />
+            <OurStorySection slideshowSuspended={inspectedItem !== null} />
             <InsightsTeaser homepage />
             <DurabilitySection />
             <ServiceRequestSection selection={serviceSelection} />

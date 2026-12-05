@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { MessagesSquare, Tag, Wrench } from 'lucide-react';
 import { useInView } from 'motion/react';
-import type { EquipmentItem } from '../data/equipment';
 import { useMotionPreferences } from '../motion/SiteMotion';
 import { gsap, ScrollTrigger } from '../motion/scroll';
+import { ProductSlideshow } from './ProductSlideshow';
 import './OurStorySection.css';
 
 const shopBenefits = [
@@ -42,11 +42,9 @@ function StoryBenefit({ benefit }: { benefit: typeof shopBenefits[number] }) {
   );
 }
 
-export function OurStorySection({ equipment }: { equipment: EquipmentItem }) {
-  const { desktop, reduced } = useMotionPreferences();
+export function OurStorySection({ slideshowSuspended }: { slideshowSuspended: boolean }) {
+  const { desktop } = useMotionPreferences();
   const showcase = useRef<HTMLDivElement>(null);
-  const photo = useRef<HTMLElement>(null);
-  const photoVisible = useInView(photo, { once: true, amount: 0.25 });
 
   useLayoutEffect(() => {
     const panel = showcase.current;
@@ -67,7 +65,7 @@ export function OurStorySection({ equipment }: { equipment: EquipmentItem }) {
           const timeline = gsap.timeline({
             defaults: { ease: 'sine.inOut' },
             scrollTrigger: {
-              id: 'rh500-showcase',
+              id: 'shop-showcase',
               trigger: panel,
               pin: true,
               start: () => `top ${pinInset()}px`,
@@ -81,9 +79,6 @@ export function OurStorySection({ equipment }: { equipment: EquipmentItem }) {
             timeline.to(benefit, { opacity: 1, duration: 0.5 }, index);
             if (index > 0) timeline.to(benefits[index - 1], { opacity: 0, duration: 0.5 }, index);
           });
-          timeline
-            .to('.story-photo-product', { scale: 1.1, x: 9, y: -6, ease: 'none', duration: 3 }, 0)
-            .to('.story-photo-progress', { scaleX: 1, ease: 'none', duration: 3 }, 0);
         }, panel);
       }
       ScrollTrigger.refresh();
@@ -122,16 +117,17 @@ export function OurStorySection({ equipment }: { equipment: EquipmentItem }) {
             </p>
           </div>
 
-          <figure className="story-photo" ref={photo} data-reveal={!desktop && !reduced && !photoVisible}>
-            <div className="story-photo-product">
-              <img src={equipment.image} alt={equipment.imageAlt} width={491} height={532} loading="lazy" decoding="async" />
-            </div>
-            <figcaption className="story-photo-caption">
-              <p>{equipment.name}</p>
-              <strong>Your uptime is <span>our reputation.</span></strong>
-            </figcaption>
-            <span className="story-photo-progress" aria-hidden="true" />
-          </figure>
+          <ProductSlideshow
+            label="Equipment from our shop"
+            className="story-photo"
+            suspended={slideshowSuspended}
+            renderCaption={(product) => (
+              <figcaption className="story-photo-caption">
+                <p>{product.name}</p>
+                <strong>Your uptime is <span>our reputation.</span></strong>
+              </figcaption>
+            )}
+          />
         </div>
 
         <ul className="story-benefits" role="list">

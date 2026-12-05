@@ -157,18 +157,34 @@
   transform: rotateX(55deg) translateZ(-16px);
 }
 
-.hero-machine {
+.hero-scene .product-slideshow-frame { transform: translateZ(40px); }
+
+.hero-scene .product-slideshow-frame:not([data-product="rh500"]) {
+  display: grid;
+  place-items: center;
+  inset: 8% 16% 17%;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--radius-panel, 0.75rem);
+  background: radial-gradient(ellipse at 55% 35%, #f7f0e6, #c7ad8e);
+  box-shadow: 0 18px 30px #110a05a0;
+}
+
+.hero-scene .product-slideshow-frame:not([data-product="rh500"]) img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.hero-scene [data-product="rh500"] img {
   position: absolute;
   bottom: 11.2%;
   left: 51%;
   width: min(70%, 29rem);
-  filter: drop-shadow(0 19px 22px #070403cf);
-  transform: translateX(-50%) translateZ(40px);
-}
-
-.hero-machine-image {
-  width: 100%;
   height: auto;
+  filter: drop-shadow(0 19px 22px #070403cf);
+  transform: translateX(-50%);
   clip-path: polygon(
     30% 10%, 31.5% 9.5%, 31.7% 6.5%, 34.8% 6.1%, 34.8% 9%,
     69.8% 9%, 70.1% 6.6%, 73% 6.3%, 73% 10.7%, 73.7% 27.2%,
@@ -380,18 +396,22 @@
     mask-image: radial-gradient(ellipse at 53% 56%, black 18%, #000b 39%, transparent 70%);
   }
 
-  .hero-machine {
+  .hero-scene [data-product="rh500"] img {
     bottom: -0.65rem;
     left: 50%;
     width: min(79%, 23rem);
     filter: drop-shadow(0 12px 18px #070403aa);
   }
 
+  .hero-scene .product-slideshow-frame:not([data-product="rh500"]) {
+    inset: 14% 12% 5%;
+  }
+
   .hero-placard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     position: relative;
     inset: auto;
-    justify-content: space-between;
-    flex-wrap: wrap;
     gap: 0.5rem 1rem;
     margin-top: 0.35rem;
     padding: 0.625rem 0;
@@ -430,6 +450,7 @@
 
 @media (max-width: 24rem) {
   .hero-actions svg { display: none; }
+  .hero-placard-name { min-height: 2.3em; }
 }
 
 @media (max-width: 48rem) and (max-height: 30rem) and (orientation: landscape) {
