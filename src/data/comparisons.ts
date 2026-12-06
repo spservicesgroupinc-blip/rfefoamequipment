@@ -69,6 +69,8 @@ const comparisonDetails: Omit<Comparison, 'savings' | 'savingsPercent'>[] = [
       name: 'RFE Air Machine',
       model: 'RFE-AIR',
       price: DIRECT_RETAIL.airMachine,
+      image: '/assets/compare/rfe-r10-air-machine.jpg',
+      imageAlt: 'Blue RFE R10 Air Proportioner with pressure gauges and a wheeled frame',
     },
     competitor: {
       name: 'Graco A-25 With Data Trak & Wheels',
