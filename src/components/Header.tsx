@@ -51,7 +51,7 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
   return active;
 }
 
-export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'comparison' }) {
+export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'comparison' | 'byot' }) {
   const onHome = page === 'home';
   const [menuOpen, setMenuOpen] = useState(false);
   const compact = useMediaQuery('(max-width: 64rem)');
@@ -114,6 +114,7 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
               </a>
             );
           })}
+          <a href="/byot" aria-current={page === 'byot' ? 'page' : undefined} onClick={closeAfterNavigation}>RFE BYOT</a>
           <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={page === 'insights' ? 'location' : undefined}>
             Insights
             {page === 'insights' && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
@@ -121,7 +122,7 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
         </nav>
 
         <div className="header-actions">
-          <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={onHome ? '#quote-form' : '/#quote-form'} onClick={closeMenu}>
+          <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={page === 'byot' ? '#byot-quote' : onHome ? '#quote-form' : '/#quote-form'} onClick={closeMenu}>
             <span className="header-quote-label">Request a quote</span>
             <span className="header-quote-compact-label">Quote</span>
             <ArrowUpRight size={16} aria-hidden="true" />

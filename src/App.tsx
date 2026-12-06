@@ -3,6 +3,7 @@ import type { EquipmentItem } from './data/equipment';
 import { EQUIPMENT_CATALOG } from './data/equipment';
 import { getComparison } from './data/comparisons';
 import { CARTRIDGE_ARTICLE_PATH, INSIGHTS_PATH } from './data/gunCost';
+import { ByotIntro } from './components/ByotIntro';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { OurStorySection } from './components/OurStorySection';
@@ -16,6 +17,7 @@ import { ComparisonPage } from './components/ComparisonPage';
 import { Footer } from './components/Footer';
 import { InsightsTeaser } from './components/InsightsTeaser';
 
+const ByotPage = lazy(() => import('./components/Byot'));
 const InsightsPage = lazy(() => import('./components/Insights'));
 
 function comparisonFromLocation(): string | null {
@@ -106,21 +108,25 @@ export default function App() {
   }
 
   const path = window.location.pathname.replace(/\/$/, '');
+  const isByot = path === '/byot';
   const isArticle = path === CARTRIDGE_ARTICLE_PATH;
   const inInsights = isArticle || path === INSIGHTS_PATH;
 
   return (
-    <div id="top">
+    <div id="top" className={isByot ? 'byot-route' : undefined}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header page={inInsights ? 'insights' : 'home'} />
+      <Header page={isByot ? 'byot' : inInsights ? 'insights' : 'home'} />
       <main id="main-content" tabIndex={-1}>
-        {inInsights ? (
+        {isByot ? (
+          <Suspense fallback={<p className="page-shell section-space" role="status">Loading RFE BYOT packages…</p>}><ByotPage /></Suspense>
+        ) : inInsights ? (
           <Suspense fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
             <InsightsPage article={isArticle} />
           </Suspense>
         ) : (
           <>
             <HeroSection slideshowSuspended={inspectedItem !== null} />
+            <ByotIntro />
             <EquipmentShowcase onSelectForQuote={quoteEquipment} onRequestBundleQuote={selectQuoteOption} onInspectSpecs={setInspectedItem} />
             <CompareSection onOpenComparison={openComparison} />
             <OurStorySection slideshowSuspended={inspectedItem !== null} />
@@ -131,7 +137,7 @@ export default function App() {
           </>
         )}
       </main>
-      <Footer insights={inInsights} />
+      <Footer awayFromHome={inInsights || isByot} />
       {inspectedItem && (
         <EquipmentSpecModal
           item={inspectedItem}
