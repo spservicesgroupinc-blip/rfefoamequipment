@@ -303,6 +303,16 @@
   line-height: 1.5;
 }
 
+.compare-benchmark {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.compare-benchmark a { text-decoration: underline; }
+
 .compare-cta {
   padding-block: clamp(2.5rem, 5vw, 4rem);
   color: #f8f3ec;

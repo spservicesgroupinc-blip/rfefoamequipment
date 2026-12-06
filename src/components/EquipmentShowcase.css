@@ -157,6 +157,47 @@
   text-wrap: initial;
 }
 
+.equipment-direct-price {
+  margin-top: 0.5rem;
+  color: var(--ink);
+  font: 750 1.25rem / 1.25 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.equipment-direct-price span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.equipment-bundle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand-red);
+  border-radius: var(--radius-panel);
+  background: #fffdf9;
+}
+
+.equipment-bundle h3 {
+  font: 750 clamp(1.125rem, 2vw, 1.5rem) / 1.2 var(--font-sans);
+  letter-spacing: -0.025em;
+}
+
+.equipment-bundle p:not(.equipment-direct-price) {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.equipment-bundle .equipment-direct-price { margin-top: 0; }
+
 .equipment-summary {
   margin: .875rem 0 1.25rem;
   color: var(--muted);

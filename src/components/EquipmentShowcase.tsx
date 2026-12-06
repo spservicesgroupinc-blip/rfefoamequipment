@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
-import { EQUIPMENT_CATALOG, type EquipmentCategory, type EquipmentItem } from '../data/equipment';
+import { formatPrice } from '../data/comparisons';
+import { EQUIPMENT_CATALOG, STARTER_HYDRAULIC_BUNDLE, type EquipmentCategory, type EquipmentItem } from '../data/equipment';
 import { AnimatedMetric } from '../motion/AnimatedMetric';
 import { MagneticButton, SelectionIndicator, TiltCard } from '../motion/PointerEffects';
 import { filterEquipment } from '../utils/rfeLogic';
@@ -9,6 +10,7 @@ import './EquipmentShowcase.css';
 
 interface EquipmentShowcaseProps {
   onSelectForQuote: (item: EquipmentItem) => void;
+  onRequestBundleQuote: (option: string) => void;
   onInspectSpecs: (item: EquipmentItem) => void;
 }
 
@@ -19,9 +21,10 @@ const FILTER_OPTIONS: { id: EquipmentCategory; label: string }[] = [
   { id: 'pumps', label: 'Transfer pumps' },
 ];
 
-export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: EquipmentShowcaseProps) {
+export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onInspectSpecs }: EquipmentShowcaseProps) {
   const [category, setCategory] = useState<EquipmentCategory>('all');
   const equipment = filterEquipment(EQUIPMENT_CATALOG, category);
+  const bundle = STARTER_HYDRAULIC_BUNDLE;
 
   return (
     <section id="equipment" aria-labelledby="equipment-title" className="equipment-section section-space">
@@ -72,6 +75,7 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
               <div className="equipment-card__body">
                 <p className="equipment-category">{item.categoryLabel}</p>
                 <h3>{item.name}</h3>
+                {item.directPrice !== undefined && <p className="equipment-direct-price">{formatPrice(item.directPrice)} <span>direct</span></p>}
                 <p className="equipment-summary">{item.summary}</p>
                 <dl className="equipment-specs">
                   {item.specs.slice(0, 2).map(({ label, value }) => (
@@ -104,6 +108,19 @@ export function EquipmentShowcase({ onSelectForQuote, onInspectSpecs }: Equipmen
             </TiltCard>
           ))}
         </div>
+        <article className="equipment-bundle" aria-labelledby="starter-bundle-title">
+          <div>
+            <h3 id="starter-bundle-title">{bundle.name}</h3>
+            <p>RH500, one air-purge gun, and {bundle.hoseLength} ft of heated hose.</p>
+          </div>
+          <div>
+            <p className="equipment-direct-price">{formatPrice(bundle.price)} <span>direct</span></p>
+            <p>Save {formatPrice(bundle.separatePrice - bundle.price)} vs. {formatPrice(bundle.separatePrice)} separately.</p>
+          </div>
+          <button className="button button--primary" type="button" onClick={() => onRequestBundleQuote(bundle.name)}>
+            Get a bundle quote <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
+        </article>
       </div>
     </section>
   );

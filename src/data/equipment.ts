@@ -14,6 +14,7 @@ export interface EquipmentItem {
   image: string;
   imageAlt: string;
   featured?: boolean;
+  directPrice?: number;
   summary: string;
   hoverHighlight: string;
   specs: EquipmentSpec[];
@@ -41,15 +42,34 @@ export const BRAND_ASSETS = {
   logoBanner: '/assets/aistudio/Gemini_Generated_Image_a3tfyqa3tfyqa3tf_f912190e.jpg',
 };
 
+export const DIRECT_RETAIL = {
+  airMachine: 10995,
+  rh500: 22995,
+  sprayGun: 985,
+  hose100Ft: 1950,
+};
+
+const starterHoseCount = 2;
+export const STARTER_HYDRAULIC_BUNDLE = {
+  name: 'Starter Hydraulic Bundle',
+  hoseLength: starterHoseCount * 100,
+  price: 26995,
+  separatePrice: DIRECT_RETAIL.rh500 + DIRECT_RETAIL.sprayGun + starterHoseCount * DIRECT_RETAIL.hose100Ft,
+};
+
 export const QUOTE_EQUIPMENT_OPTIONS = [
   'RH500 Hydraulic Proportioner',
   'RFE Air-Purge Spray Gun',
   'RFE 2:1 Pneumatic Transfer Pump',
   'Complete Commercial Spray Rig Package',
   'Heated Hose & OEM Replacement Parts',
+  'RFE Air Machine',
+  'RFE 100 ft Heated Hose',
+  STARTER_HYDRAULIC_BUNDLE.name,
+  'Builder wholesale / OEM quote',
 ] as const;
 
-export const RFE_SPRAY_GUN_PRICE = 895;
+export const RFE_SPRAY_GUN_PRICE = DIRECT_RETAIL.sprayGun;
 
 export const SERVICE_TYPE_OPTIONS = [
   'Emergency Breakdown Dispatch',
@@ -68,6 +88,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     image: '/assets/aistudio/rh500_9e7f2b98.jpg',
     imageAlt: 'RFE RH500 Hydraulic Machine proportioner with digital control panel and dual pressure gauges',
     featured: true,
+    directPrice: DIRECT_RETAIL.rh500,
     summary:
       'High-output hydraulic proportioner with industrial touchscreen controls, dual mechanical pressure gauges, and rapid-access horizontal pumps built for daily commercial spraying.',
     hoverHighlight: 'The 1:1 hydraulic drive supports up to 310 ft of heated hose. Side-mounted pumps are accessible for service.',
@@ -88,6 +109,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     id: 'air-purge-gun',
     name: 'RFE Air-Purge Spray Gun',
     modelCode: 'RFE-APG-01',
+    directPrice: RFE_SPRAY_GUN_PRICE,
     category: 'guns',
     categoryLabel: 'Air-Purge Spray Gun',
     image: '/assets/aistudio/branded_gun_0a67063b.png',

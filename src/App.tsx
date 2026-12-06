@@ -77,6 +77,10 @@ export default function App() {
     setComparisonSlug(null);
   }
 
+  function selectQuoteOption(option: string) {
+    setQuoteSelection({ option });
+  }
+
   const activeComparison = comparisonSlug ? getComparison(comparisonSlug) : undefined;
   if (activeComparison) {
     return (
@@ -85,7 +89,7 @@ export default function App() {
         onNavigateHome={() => closeComparison('compare')}
         onRequestQuote={(option) => {
           closeComparison('quote-form');
-          setQuoteSelection({ option });
+          selectQuoteOption(option);
         }}
       />
     );
@@ -93,7 +97,7 @@ export default function App() {
 
   function quoteEquipment(item: EquipmentItem) {
     setInspectedItem(null);
-    setQuoteSelection({ option: item.quoteOption });
+    selectQuoteOption(item.quoteOption);
   }
 
   function serviceEquipment(item: EquipmentItem) {
@@ -117,7 +121,7 @@ export default function App() {
         ) : (
           <>
             <HeroSection slideshowSuspended={inspectedItem !== null} />
-            <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
+            <EquipmentShowcase onSelectForQuote={quoteEquipment} onRequestBundleQuote={selectQuoteOption} onInspectSpecs={setInspectedItem} />
             <CompareSection onOpenComparison={openComparison} />
             <OurStorySection slideshowSuspended={inspectedItem !== null} />
             <InsightsTeaser homepage />

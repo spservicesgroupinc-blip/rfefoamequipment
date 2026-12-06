@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useInView } from 'motion/react';
 import { CARTRIDGE_ARTICLE_TITLE, CARTRIDGE_GUNS, INSIGHTS_PATH } from '../data/gunCost';
 import { EQUIPMENT_CATALOG, RFE_SPRAY_GUN_PRICE } from '../data/equipment';
-import { bulkCartridgePrice, formatCents, formatDollars } from '../utils/gunCost';
+import { formatCents, formatDollars } from '../utils/gunCost';
 import { GunCostCalculator } from './GunCostCalculator';
 import { InsightsTeaser } from './InsightsTeaser';
 
@@ -13,6 +13,10 @@ const dealerGunPrices = 'https://www.idi-insulation.com/all-categories/spray-foa
 const pcParts = 'https://www.foampak.net/spray-application-products/25p589.html';
 const fxParts = 'https://sprayfoamsys.com/product-category/spray-guns/spray-guns-graco-equipment/';
 const fxManual = 'https://www.idi-insulation.com/media/pdfresources/Graco_FXGun_Manual.pdf';
+const rfePrice = formatDollars(RFE_SPRAY_GUN_PRICE);
+const pcSingleCartridge = CARTRIDGE_GUNS.pc.packs[0];
+const fxFivePack = CARTRIDGE_GUNS.fx.packs[2];
+const fusionFx = CARTRIDGE_GUNS.fx.price;
 
 function GunCostTable() {
   return (
@@ -98,17 +102,17 @@ export default function InsightsPage({ article }: { article: boolean }) {
         <section className="insights-block" aria-labelledby="gun-cost-lead">
           <h2 id="gun-cost-lead">What are you replacing when a seal wears out?</h2>
           <p>A cartridge swap gets a crew back to spraying fast. The trade-off comes when a worn internal seal means buying the entire factory-assembled fluid cartridge again. <a href="https://www.youtube.com/watch?v=eh7izgKo7dw">Graco says the Fusion PC’s ProConnect cartridge cannot be rebuilt</a>. The <a href={fxManual}>Fusion FX manual</a> shows cleaning and testing the assembly, then replacing it when it fails the restriction test. Both guns still have separately serviceable parts outside the cartridge internals.</p>
-          <p>RFE took a different approach with its $895 air-purge spray foam gun. It opens for field service, so a crew can replace individual wear seals and O-rings and put the same gun back to work. The cost difference is in what you have to keep buying.</p>
+          <p>The {rfePrice} RFE air-purge spray foam gun opens for field service, so crews can replace individual wear seals and O-rings and put the same gun back to work.</p>
         </section>
         <GunCostTable />
         <div className="insights-callouts" ref={callouts} data-revealed={calloutsVisible}>
-          <section aria-labelledby="four-cartridges">
-            <h2 id="four-cartridges">4 cartridges cost more than a brand-new gun</h2>
-            <p>Four single Fusion PC cartridges cost {formatDollars(4 * CARTRIDGE_GUNS.pc.packs[0].price)}. Four FX cartridges at the five-pack rate cost {formatDollars(4 * bulkCartridgePrice('fx'))} in parts used. The full pack costs $1,125. Either four-cartridge figure tops the $895 RFE gun.</p>
+          <section aria-labelledby="five-cartridges">
+            <h2 id="five-cartridges">Five cartridges cost more than a new RFE gun</h2>
+            <p>Five Fusion PC cartridges bought individually cost {formatCents(5 * pcSingleCartridge.price)}. A five-pack of Fusion FX cartridges costs {formatDollars(fxFivePack.price)}. An RFE gun costs {rfePrice}.</p>
           </section>
           <section aria-labelledby="four-rfe-guns">
-            <h2 id="four-rfe-guns">4 RFE guns for the price of 1 Graco</h2>
-            <p>One $3,870 Fusion PC buys four complete RFE guns for $3,580, with $290 left. A two-rig crew could keep a spare on each rig. Buying one RFE instead of one PC saves $2,975 upfront.</p>
+            <h2 id="four-rfe-guns">Four RFE guns for less than one Fusion FX</h2>
+            <p>Four RFE guns cost {formatDollars(4 * RFE_SPRAY_GUN_PRICE)}, leaving {formatDollars(fusionFx - 4 * RFE_SPRAY_GUN_PRICE)} from the price of one {formatDollars(fusionFx)} Fusion FX. That gives a two-rig crew one spare per rig.</p>
           </section>
         </div>
         <GunCostCalculator />
@@ -117,7 +121,7 @@ export default function InsightsPage({ article }: { article: boolean }) {
             <h2 id="field-service">Why easy-to-work-on wins in the field</h2>
             <p>Keep the wear parts your crew can replace on the truck. With accessible side seals and replaceable O-rings, a worn part doesn’t have to mean waiting on a $235–$275 sealed assembly. When you need help matching a part or sorting out a repair, you can talk to the technicians at our family-owned shop.</p>
             <div className="insights-actions">
-              <a className="button button--primary" href={`/?equipment=${rfeGun.id}#quote-form`}>Order the $895 RFE Gun</a>
+              <a className="button button--primary" href={`/?equipment=${rfeGun.id}#quote-form`}>Get a quote for the {rfePrice} RFE gun</a>
               <a className="insights-link" href="/#quote-form">Talk to the Shop <ArrowRight size={18} aria-hidden="true" /></a>
             </div>
           </div>

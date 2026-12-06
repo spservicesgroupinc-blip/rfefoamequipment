@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowLeft, ArrowUpRight, BadgeCheck, ExternalLink } from 'lucide-react';
 import { useEffect } from 'react';
 import type { Comparison } from '../data/comparisons';
-import { formatPrice } from '../data/comparisons';
+import { formatPrice, percentBelow } from '../data/comparisons';
 import { Header } from './Header';
 import './ComparisonPage.css';
 
@@ -12,7 +12,7 @@ interface ComparisonPageProps {
 }
 
 export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: ComparisonPageProps) {
-  const { rfe, competitor } = comparison;
+  const { rfe, competitor, additionalBenchmark } = comparison;
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -54,7 +54,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
               <div className="compare-savings-callout">
                 <span>Price difference</span>
                 <strong>{formatPrice(comparison.savings)}</strong>
-                <em>less with RFE</em>
+                <em>{comparison.savingsPercent}% less with RFE</em>
               </div>
             </div>
             <p className="compare-summary">{comparison.summary}</p>
@@ -147,9 +147,16 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote }: C
                 ))}
               </ul>
               <p className="compare-disclaimer">
-                Competitor price and specifications quoted from the Christian Fabrication listing
-                linked above, captured November 2026. Dealer pricing changes; confirm before you buy.
+                The {competitor.brand} price and specifications come from the Christian Fabrication listing.
+                Dealer pricing changes over time.
               </p>
+              {additionalBenchmark && (
+                <p className="compare-benchmark">
+                  RFE is {percentBelow(rfe.price, additionalBenchmark.price)}% ({formatPrice(additionalBenchmark.price - rfe.price)}) below the{' '}
+                  <a href={additionalBenchmark.sourceUrl} target="_blank" rel="noreferrer">{additionalBenchmark.name} listing</a>
+                  {' '}at {additionalBenchmark.startsAt ? 'a starting price of ' : ''}{formatPrice(additionalBenchmark.price)}.
+                </p>
+              )}
             </aside>
           </div>
         </section>
