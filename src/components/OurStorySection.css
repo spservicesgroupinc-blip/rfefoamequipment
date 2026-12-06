@@ -22,12 +22,16 @@
 .story-photo {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 11;
   overflow: hidden;
   color: #faf6ef;
   background: radial-gradient(ellipse at 58% 34%, #675036, #211912 58%, #171311 100%);
   border: 1px solid #6d5239;
   border-radius: 0.3rem;
+}
+
+.story-photo .product-slideshow-stage {
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
 }
 
 .story-photo [data-product="rh500"] img {
@@ -56,7 +60,7 @@
   mix-blend-mode: multiply;
 }
 
-.story-photo::after {
+.story-photo .product-slideshow-stage::after {
   position: absolute;
   z-index: 1;
   inset: 0;

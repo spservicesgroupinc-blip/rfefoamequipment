@@ -116,7 +116,7 @@ export default function App() {
           </Suspense>
         ) : (
           <>
-            <HeroSection slideshowSuspended={inspectedItem !== null} onInspect={setInspectedItem} />
+            <HeroSection slideshowSuspended={inspectedItem !== null} />
             <EquipmentShowcase onSelectForQuote={quoteEquipment} onInspectSpecs={setInspectedItem} />
             <CompareSection onOpenComparison={openComparison} />
             <OurStorySection slideshowSuspended={inspectedItem !== null} />

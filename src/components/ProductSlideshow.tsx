@@ -1,36 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useInView } from 'motion/react';
 import { EQUIPMENT_CATALOG } from '../data/equipment';
-import type { EquipmentItem } from '../data/equipment';
 import { useMotionPreferences } from '../motion/SiteMotion';
 import { ResilientImage } from './ResilientImage';
 import './ProductSlideshow.css';
 
-const products = [...EQUIPMENT_CATALOG].sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)));
-const slideDuration = 6000;
+const catalogProducts = [...EQUIPMENT_CATALOG].sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)));
+const revealDuration = 1900;
+
+interface ProductPhoto {
+  id: string;
+  name: string;
+  image: string;
+  imageAlt: string;
+}
 
 interface ProductSlideshowProps {
   label: string;
   className: string;
   eager?: boolean;
   suspended?: boolean;
-  renderStage?: (slides: ReactNode) => ReactNode;
-  renderCaption: (product: EquipmentItem) => ReactNode;
+  products?: readonly ProductPhoto[];
+  renderCaption: (product: ProductPhoto) => ReactNode;
 }
 
-export function ProductSlideshow({ label, className, eager, suspended, renderStage, renderCaption }: ProductSlideshowProps) {
+export function ProductSlideshow({ label, className, eager, suspended, products = catalogProducts, renderCaption }: ProductSlideshowProps) {
   const { reduced } = useMotionPreferences();
   const frame = useRef<HTMLElement>(null);
-  const inView = useInView(frame, { amount: 0.35 });
+  const inView = useInView(frame, { amount: 0.2 });
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [hovered, setHovered] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const [announcement, setAnnouncement] = useState('');
-  const hasControls = products.length > 1;
-  const rotating = hasControls && playing && !reduced && inView && pageVisible && !hovered && !suspended;
+  const canAdvance = active < products.length - 1 && !reduced && inView && pageVisible && !suspended;
 
   useEffect(() => {
     function syncVisibility() {
@@ -43,18 +44,12 @@ export function ProductSlideshow({ label, className, eager, suspended, renderSta
   }, []);
 
   useEffect(() => {
-    if (!rotating) return;
+    if (!canAdvance) return;
 
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % products.length), slideDuration);
-    return () => window.clearInterval(timer);
-  }, [rotating]);
-
-  function step(direction: number) {
-    const next = (active + direction + products.length) % products.length;
-    setPlaying(false);
-    setActive(next);
-    setAnnouncement(`${products[next].name}, ${next + 1} of ${products.length}`);
-  }
+    // Play once so automatic motion can settle without interrupting the page.
+    const timer = window.setTimeout(() => setActive(active + 1), revealDuration);
+    return () => window.clearTimeout(timer);
+  }, [active, canAdvance]);
 
   const slides = products.map((product, index) => (
     <div
@@ -68,7 +63,7 @@ export function ProductSlideshow({ label, className, eager, suspended, renderSta
         src={product.image}
         alt={product.imageAlt}
         fallbackTitle={product.name}
-        loading={eager && index === 0 ? 'eager' : 'lazy'}
+        loading={eager ? 'eager' : 'lazy'}
         fetchPriority={eager && index === 0 ? 'high' : undefined}
       />
     </div>
@@ -78,40 +73,9 @@ export function ProductSlideshow({ label, className, eager, suspended, renderSta
     <figure
       className={`product-slideshow ${className}`}
       ref={frame}
-      role="group"
-      aria-roledescription="slideshow"
       aria-label={label}
-      onFocusCapture={(event) => {
-        if (event.target.matches(':focus-visible')) setPlaying(false);
-      }}
-      onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setHovered(true);
-      }}
-      onPointerLeave={() => setHovered(false)}
     >
-      {hasControls && (
-        <div className="product-slideshow-controls">
-          {!reduced && (
-            <button
-              className="product-slideshow-toggle"
-              type="button"
-              aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-              onClick={() => setPlaying(!playing)}
-            >
-              {playing ? 'Pause' : 'Play'}
-            </button>
-          )}
-          <button type="button" aria-label="Previous product" onClick={() => step(-1)}>
-            <ArrowLeft size={17} aria-hidden="true" />
-          </button>
-          <span aria-hidden="true">{active + 1} / {products.length}</span>
-          <button type="button" aria-label="Next product" onClick={() => step(1)}>
-            <ArrowRight size={17} aria-hidden="true" />
-          </button>
-        </div>
-      )}
-      <span className="sr-only" role="status">{announcement}</span>
-      {renderStage ? renderStage(slides) : slides}
+      <div className="product-slideshow-stage">{slides}</div>
       {renderCaption(products[active])}
     </figure>
   );
